@@ -1,0 +1,129 @@
+---
+title: "Fall 2026 eye-tracking and Dino game study"
+subtitle: "Button-press accuracy at pre-test and post-test"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    self_contained: true
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE, fig.align = "center")
+library(tidyverse)
+library(here)
+library(knitr)
+options(knitr.kable.NA = "")
+source(here("scripts", "01_tidy_button_press.R"))
+```
+
+```{r analysis, include = FALSE}
+source(here("scripts", "02_button_press_descriptives.R"))
+
+pct <- function(x) sprintf("%.1f", x)
+get_test <- function(data, level, column) data %>% filter(test == level) %>% pull({{ column }})
+get_stress <- function(level, stress_level, column) {
+  descriptives_test_stress %>% filter(test == level, stress == stress_level) %>% pull({{ column }})
+}
+
+n_no_post <- sum(is.na(accuracy_wide$`Post-test`))
+ids_no_post <- accuracy_wide %>% filter(is.na(`Post-test`)) %>% pull(participant)
+pre_no_post <- accuracy_participant %>%
+  filter(test == "Pre-test", participant %in% ids_no_post) %>%
+  pull(percent_correct) %>%
+  mean()
+ids_post_chance <- accuracy_participant %>%
+  filter(test == "Post-test", percent_correct <= chance) %>%
+  pull(participant)
+```
+
+## Task and data
+
+- Participants heard `r trials_per_session` Spanish sentences in each session (`r trials_per_session / 2` with a paroxytone verb in the present tense, such as *cambia*, and `r trials_per_session / 2` with an oxytone verb in the past tense, such as *cambió*) and pressed a key to choose the tense. Chance accuracy is `r chance`%.
+- The four practice trials at the start of each session are not included.
+- Pre-test: `r get_test(descriptives_test, "Pre-test", participants)` participants. Post-test: `r get_test(descriptives_test, "Post-test", participants)` participants so far. `r length(participants_both_tests)` participants have both tests and `r n_no_post` have a pre-test only.
+- A participant with `r above_chance_cutoff` or more correct of `r trials_per_session` is above chance (one-sided binomial test, *p* < .05).
+
+## Summary
+
+- At pre-test, mean accuracy was `r pct(get_test(descriptives_test, "Pre-test", mean))`% (*SD* = `r pct(get_test(descriptives_test, "Pre-test", sd))`), and `r get_test(above_chance, "Pre-test", above_chance)` of `r get_test(above_chance, "Pre-test", participants)` participants were above chance.
+- At post-test, mean accuracy was `r pct(get_test(descriptives_test, "Post-test", mean))`% (*SD* = `r pct(get_test(descriptives_test, "Post-test", sd))`), and `r get_test(above_chance, "Post-test", above_chance)` of `r get_test(above_chance, "Post-test", participants)` participants were above chance.
+- For the `r length(participants_both_tests)` participants with both tests, accuracy was `r pct(get_test(descriptives_both_tests, "Pre-test", mean))`% at pre-test and `r pct(get_test(descriptives_both_tests, "Post-test", mean))`% at post-test.
+- Accuracy for paroxytone verbs was `r pct(get_stress("Pre-test", "Paroxytone", mean))`% at pre-test and `r pct(get_stress("Post-test", "Paroxytone", mean))`% at post-test. Accuracy for oxytone verbs was `r pct(get_stress("Pre-test", "Oxytone", mean))`% at pre-test and `r pct(get_stress("Post-test", "Oxytone", mean))`% at post-test.
+- The `r n_no_post` participants without a post-test had a mean pre-test accuracy of `r pct(pre_no_post)`%.
+- `r length(ids_post_chance)` participants were at or below chance at post-test (`r paste(ids_post_chance, collapse = ", ")`).
+
+## Accuracy by test
+
+```{r table-test}
+descriptives_test %>%
+  left_join(above_chance, by = c("test", "participants")) %>%
+  transmute(
+    Test = test,
+    Participants = participants,
+    `Mean (%)` = pct(mean),
+    `SD` = pct(sd),
+    `Median (%)` = pct(median),
+    `Minimum (%)` = pct(minimum),
+    `Maximum (%)` = pct(maximum),
+    `Above chance` = above_chance,
+    `All correct` = all_correct
+  ) %>%
+  kable(align = "lrrrrrrrr")
+```
+
+## Accuracy by test and verb stress
+
+```{r table-stress}
+descriptives_test_stress %>%
+  transmute(
+    Test = test,
+    `Verb stress` = stress,
+    Participants = participants,
+    `Mean (%)` = pct(mean),
+    `SD` = pct(sd),
+    `Median (%)` = pct(median),
+    `Minimum (%)` = pct(minimum),
+    `Maximum (%)` = pct(maximum)
+  ) %>%
+  kable(align = "llrrrrrr")
+```
+
+```{r figure-stress, fig.width = 5.5, fig.height = 4}
+figure_accuracy
+```
+
+## Change from pre-test to post-test
+
+```{r table-both}
+descriptives_both_tests %>%
+  transmute(
+    Test = test,
+    Participants = participants,
+    `Mean (%)` = pct(mean),
+    `SD` = pct(sd),
+    `Median (%)` = pct(median),
+    `Minimum (%)` = pct(minimum),
+    `Maximum (%)` = pct(maximum)
+  ) %>%
+  kable(align = "lrrrrrr")
+```
+
+## Each participant
+
+Correct responses of `r trials_per_session` overall and of `r trials_per_session / 2` for each verb stress.
+
+```{r table-participants}
+accuracy_participant_stress %>%
+  mutate(column = paste(test, stress)) %>%
+  select(participant, column, correct) %>%
+  pivot_wider(names_from = column, values_from = correct) %>%
+  left_join(accuracy_wide, by = "participant") %>%
+  select(
+    Participant = participant,
+    `Pre-test` , `Pre-test Paroxytone`, `Pre-test Oxytone`,
+    `Post-test`, `Post-test Paroxytone`, `Post-test Oxytone`
+  ) %>%
+  kable(align = "lrrrrrr")
+```
