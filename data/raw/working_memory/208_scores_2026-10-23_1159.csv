@@ -1,0 +1,5 @@
+participant,language,task,task_position,block,n_trials,hits,misses,false_alarms,hit_pct,miss_pct,fa_pct,mean_rt_hits_ms,accuracy_pct,rt_compatible_ms,rt_incompatible_ms,flanker_effect_ms
+208,en,flanker,1,all,50,,,,,,,,84.0,712,731,19
+208,en,nback,2,training,25,5,3,1,62.5,37.5,5.9,492,84.0,,,
+208,en,nback,2,normal1,25,9,2,0,81.8,18.2,0.0,422,92.0,,,
+208,en,nback,2,normal2,25,9,1,0,90.0,10.0,0.0,504,96.0,,,

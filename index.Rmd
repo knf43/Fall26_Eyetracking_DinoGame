@@ -38,6 +38,8 @@ ids_post_chance <- accuracy_participant %>%
   pull(participant)
 ```
 
+The eye-tracking results for the same sessions are on the [eye-tracking page](eyetracking.html).
+
 ## Task and data
 
 - Participants heard `r trials_per_session` Spanish sentences in each session (`r trials_per_session / 2` with a paroxytone verb in the present tense, such as *cambia*, and `r trials_per_session / 2` with an oxytone verb in the past tense, such as *cambió*) and pressed a key to choose the tense. Chance accuracy is `r chance`%.
