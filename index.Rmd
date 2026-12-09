@@ -1,6 +1,6 @@
 ---
 title: "Fall 2026 eye-tracking and Dino game study"
-subtitle: "Button-press accuracy at pre-test and post-test"
+subtitle: "Behavioral results (accuracy and reaction time) at pre-test and post-test"
 date: "`r format(Sys.Date(), '%B %d, %Y')`"
 output:
   html_document:
@@ -36,6 +36,20 @@ pre_no_post <- accuracy_participant %>%
 ids_post_chance <- accuracy_participant %>%
   filter(test == "Post-test", percent_correct <= chance) %>%
   pull(participant)
+
+source(here("scripts", "07_reaction_time.R"))
+
+number <- function(x, digits = 2) formatC(x, format = "f", digits = digits)
+p_text <- function(p) if_else(p < .001, "*p* < .001", paste0("*p* = ", str_remove(formatC(p, format = "f", digits = 3), "^0")))
+ms <- function(x) formatC(x, format = "f", digits = 0, big.mark = ",")
+get_reaction_time <- function(level, stress_level) {
+  reaction_time_descriptives %>% filter(test == level, stress == stress_level) %>% pull(mean) %>% ms()
+}
+reaction_time_sentence <- function(selected_term, effect) {
+  row <- filter(reaction_time_effects, term == selected_term)
+  paste0("There was ", if_else(row$p < .05, "a ", "no "), effect, " (β = ", number(row$estimate, 3),
+         ", *SE* = ", number(row$se, 3), ", *t* = ", number(row$t), ", ", p_text(row$p), ").")
+}
 ```
 
 The eye-tracking results for the same sessions are on the [eye-tracking page](eyetracking.html).
@@ -55,6 +69,7 @@ The eye-tracking results for the same sessions are on the [eye-tracking page](ey
 - Accuracy for paroxytone verbs was `r pct(get_stress("Pre-test", "Paroxytone", mean))`% at pre-test and `r pct(get_stress("Post-test", "Paroxytone", mean))`% at post-test. Accuracy for oxytone verbs was `r pct(get_stress("Pre-test", "Oxytone", mean))`% at pre-test and `r pct(get_stress("Post-test", "Oxytone", mean))`% at post-test.
 - The `r n_no_post` participants without a post-test had a mean pre-test accuracy of `r pct(pre_no_post)`%.
 - `r length(ids_post_chance)` participants were at or below chance at post-test (`r paste(ids_post_chance, collapse = ", ")`).
+- Mean reaction time on correct trials for paroxytone verbs was `r get_reaction_time("Pre-test", "Paroxytone")` ms at pre-test and `r get_reaction_time("Post-test", "Paroxytone")` ms at post-test. For oxytone verbs it was `r get_reaction_time("Pre-test", "Oxytone")` ms at pre-test and `r get_reaction_time("Post-test", "Oxytone")` ms at post-test.
 
 ## Accuracy by test
 
@@ -110,6 +125,39 @@ descriptives_both_tests %>%
     `Maximum (%)` = pct(maximum)
   ) %>%
   kable(align = "lrrrrrr")
+```
+
+## Reaction time
+
+Reaction time is the time from sentence onset to the key press, taken from the eye-tracking recording (EyeLink Data Viewer trial report). We analyzed the correct responses (`r reaction_time_counts$correct` of `r reaction_time_counts$responses`). Reaction times were log-transformed, and responses more than `r outlier_sd` *SD* from the mean of each session were removed (`r reaction_time_counts$outliers` responses, `r number(100 * reaction_time_counts$outliers / reaction_time_counts$correct, 1)`%). Log reaction times were analyzed with a linear mixed-effects model with fixed effects of stress and test (sum-coded, paroxytone = -1, oxytone = 1, pre-test = -1, post-test = 1) and by-participant and by-item random intercepts.
+
+`r reaction_time_sentence("stress_sum", "main effect of stress")` `r reaction_time_sentence("test_sum", "main effect of test")` `r reaction_time_sentence("stress_sum:test_sum", "stress × test interaction")`
+
+```{r table-reaction-time}
+reaction_time_descriptives %>%
+  transmute(
+    Test = test,
+    `Verb stress` = stress,
+    Participants = participants,
+    `Mean (ms)` = ms(mean),
+    `SD` = ms(sd),
+    `Median (ms)` = ms(median)
+  ) %>%
+  kable(align = "llrrrr")
+```
+
+```{r table-reaction-time-model}
+reaction_time_effects %>%
+  transmute(
+    Term = str_replace_all(term, c("\\(Intercept\\)" = "Intercept", "stress_sum" = "Stress", "test_sum" = "Test", ":" = " x ")),
+    Estimate = number(estimate, 3), SE = number(se, 3), t = number(t),
+    p = if_else(p < .001, "< .001", str_remove(formatC(p, format = "f", digits = 3), "^0"))
+  ) %>%
+  kable(align = "lrrrr")
+```
+
+```{r figure-reaction-time, fig.width = 5.5, fig.height = 4}
+figure_reaction_time
 ```
 
 ## Each participant

@@ -4,37 +4,56 @@ library(here)
 
 # configuration
 bin_width <- 50
-window_start <- -500
-window_end <- 750
+interest_period_start <- -500
 stress_colors <- c("Paroxytone" = "#0072B2", "Oxytone" = "#D55E00")
+time_course_reports <- c(
+  "Suffix onset" = "time_course_suffix_onset.txt",
+  "Subject noun onset" = "time_course_subject_noun_onset.txt"
+)
 
-# data
-trials <- read_csv(here("data", "tidy", "gaze_trials.csv"), show_col_types = FALSE) %>%
-  filter(trial_type == "experimental") %>%
-  select(participant, test, trial, stress, ms_word2_C1V1, ms_word3_suffix)
+# data viewer time course reports
+read_time_course_report <- function(file) {
+  read_tsv(here("data", "dataviewer", file), na = ".", guess_max = 5000, show_col_types = FALSE) %>%
+    filter(practiceornot == "experimental") %>%
+    transmute(
+      session = RECORDING_SESSION_LABEL,
+      participant = if_else(session > 999, session %/% 10, session),
+      test = if_else(session > 999, "post", "pre"),
+      trial = TRIAL_INDEX,
+      item = str_extract(id, "^[^_]+"),
+      stress = if_else(cond == 1, "paroxytone", "oxytone"),
+      time = interest_period_start + BIN_INDEX * bin_width,
+      target = AVERAGE_IA_1_SAMPLE_COUNT,
+      distractor = AVERAGE_IA_2_SAMPLE_COUNT,
+      elsewhere_on_screen = AVERAGE_IA_0_SAMPLE_COUNT,
+      off_screen = AVERAGE_OFF_SCREEN_SAMPLE_COUNT,
+      blink = AVERAGE_BLINK_SAMPLE_COUNT
+    )
+}
 
-samples <- bind_rows(
-  read_csv(here("data", "tidy", "gaze_samples_pre.csv.gz"), show_col_types = FALSE),
-  read_csv(here("data", "tidy", "gaze_samples_post.csv.gz"), show_col_types = FALSE)
-) %>%
-  filter(aoi != "missing") %>%
-  inner_join(trials, by = c("participant", "test", "trial"))
+gaze_bins <- map_dfr(time_course_reports, read_time_course_report, .id = "moment")
 
-# time course in 50 ms bins from each moment
-time_course <- samples %>%
-  pivot_longer(c(ms_word2_C1V1, ms_word3_suffix), names_to = "moment", values_to = "moment_ms") %>%
-  mutate(
-    moment = recode(moment, ms_word2_C1V1 = "Subject noun onset", ms_word3_suffix = "Suffix onset"),
-    bin = round((ms - moment_ms) / bin_width) * bin_width
-  ) %>%
-  filter(bin >= window_start, bin <= window_end) %>%
-  group_by(moment, participant, test, stress, bin) %>%
+write_csv(gaze_bins, here("data", "tidy", "gaze_bins.csv.gz"))
+
+# where the gaze was, as a percentage of all samples
+gaze_location <- gaze_bins %>%
+  group_by(moment) %>%
+  summarise(across(c(target, distractor, elsewhere_on_screen, off_screen, blink), sum), .groups = "drop") %>%
+  pivot_longer(-moment, names_to = "location", values_to = "samples") %>%
+  group_by(moment) %>%
+  mutate(percent = 100 * samples / sum(samples)) %>%
+  ungroup()
+
+# percentage of on-screen samples on the target for each participant
+time_course <- gaze_bins %>%
+  group_by(moment, participant, test, stress, time) %>%
   summarise(
-    samples_on_screen = n(),
-    percent_target = 100 * mean(aoi == "target"),
-    percent_distractor = 100 * mean(aoi == "distractor"),
+    samples_on_screen = sum(target + distractor + elsewhere_on_screen),
+    percent_target = 100 * sum(target) / samples_on_screen,
+    percent_distractor = 100 * sum(distractor) / samples_on_screen,
     .groups = "drop"
   ) %>%
+  filter(samples_on_screen > 0) %>%
   mutate(
     test = factor(test, levels = c("pre", "post"), labels = c("Pre-test", "Post-test")),
     stress = factor(str_to_title(stress), levels = c("Paroxytone", "Oxytone"))
@@ -44,7 +63,7 @@ write_csv(time_course, here("data", "tidy", "gaze_time_course.csv"))
 
 # group means
 time_course_means <- time_course %>%
-  group_by(moment, test, stress, bin) %>%
+  group_by(moment, test, stress, time) %>%
   summarise(
     participants = n(),
     mean_target = mean(percent_target),
@@ -56,7 +75,7 @@ time_course_means <- time_course %>%
 plot_time_course <- function(selected_moment) {
   time_course_means %>%
     filter(moment == selected_moment) %>%
-    ggplot(aes(x = bin, y = mean_target, color = stress, fill = stress)) +
+    ggplot(aes(x = time, y = mean_target, color = stress, fill = stress)) +
     geom_hline(yintercept = 50, linetype = "dashed", color = "grey50") +
     geom_vline(xintercept = 0, color = "grey50") +
     geom_ribbon(aes(ymin = mean_target - se_target, ymax = mean_target + se_target),
@@ -65,7 +84,7 @@ plot_time_course <- function(selected_moment) {
     facet_wrap(~test) +
     scale_color_manual(values = stress_colors) +
     scale_fill_manual(values = stress_colors) +
-    scale_x_continuous(breaks = seq(window_start, window_end, 250)) +
+    scale_x_continuous(breaks = seq(-500, 500, 250)) +
     labs(
       x = paste("Time from", str_to_lower(selected_moment), "(ms)"),
       y = "Target fixations (%)",

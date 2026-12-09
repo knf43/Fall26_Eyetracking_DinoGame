@@ -18,6 +18,7 @@ options(knitr.kable.NA = "")
 source(here("scripts", "03_gaze_time_course.R"))
 source(here("scripts", "04_working_memory_scores.R"))
 source(here("scripts", "05_gaze_growth_curve.R"))
+source(here("scripts", "06_gaze_interest_area.R"))
 ```
 
 ```{r helpers, include = FALSE}
@@ -35,15 +36,52 @@ term_labels <- function(term) {
     ))
 }
 
-comparison_sentences <- function(comparisons) {
+effect_name <- function(label) {
+  effect <- str_replace(str_to_lower(label), " x ", " × ")
+  if_else(str_detect(effect, "×"), paste(effect, "interaction"), paste("main effect of", effect))
+}
+
+article <- function(effect) if_else(str_detect(effect, "^[aeiou]"), "an ", "a ")
+
+comparison_sentences <- function(comparisons, significant_only = FALSE) {
+  if (significant_only) comparisons <- filter(comparisons, p < .05)
+  if (nrow(comparisons) == 0) return("There were no significant effects.")
   comparisons %>%
-    mutate(sentence = paste0(
-      "- Adding ", str_to_lower(added), " on all time terms ",
-      if_else(p < .05, "improved", "did not improve"), " model fit (χ²(", df, ") = ",
-      number(chi_square), ", ", p_text(p), ")."
-    )) %>%
+    mutate(
+      effect = effect_name(added),
+      sentence = paste0(
+        "There was ", if_else(p < .05, article(effect), "no "), effect, " (χ²(", df, ") = ",
+        number(chi_square), ", ", p_text(p), ")."
+      )
+    ) %>%
     pull(sentence) %>%
-    paste(collapse = "\n")
+    paste(collapse = " ")
+}
+
+interest_area_sentences <- function(selected_moment) {
+  effects <- interest_area_results[[selected_moment]]$fixed_effects %>%
+    filter(term != "(Intercept)", p < .05)
+  if (nrow(effects) == 0) return("There were no significant effects.")
+  effects %>%
+    mutate(
+      effect = effect_name(term_labels(term)),
+      sentence = paste0(
+        "There was ", article(effect), effect, " (β = ", number(estimate, 3), ", *SE* = ",
+        number(se, 3), ", *z* = ", number(z), ", ", p_text(p), ")."
+      )
+    ) %>%
+    pull(sentence) %>%
+    paste(collapse = " ")
+}
+
+summary_bullets <- function(result, selected_moment) {
+  paste(
+    paste("- Time course.", comparison_sentences(result$comparisons, significant_only = TRUE)),
+    paste("- Working memory.", comparison_sentences(result$working_memory$comparisons, significant_only = TRUE)),
+    paste("- Inhibitory control.", comparison_sentences(result$inhibition$comparisons, significant_only = TRUE)),
+    paste("- Fixations 200 ms after onset.", interest_area_sentences(selected_moment)),
+    sep = "\n"
+  )
 }
 
 comparison_table <- function(comparisons) {
@@ -68,7 +106,30 @@ estimates_table <- function(estimates) {
 
 suffix <- results[["Suffix onset"]]
 noun <- results[["Subject noun onset"]]
-sessions <- read_csv(here("data", "tidy", "gaze_sessions.csv"), show_col_types = FALSE)
+sessions <- distinct(gaze_bins, session, participant, test)
+experimental_trials <- distinct(gaze_bins, session, trial)
+location_percent <- function(selected_location) {
+  gaze_location %>%
+    filter(moment == "Suffix onset", location == selected_location) %>%
+    pull(percent) %>%
+    number(1)
+}
+
+interest_area_table <- function(selected_moment) {
+  interest_area_descriptives %>%
+    filter(moment == selected_moment) %>%
+    transmute(Test = test, `Verb stress` = stress, Trials = trials, Target = target,
+              Distractor = distractor, `Neither picture` = neither,
+              `Proportion target` = number(proportion_target)) %>%
+    kable(align = "llrrrrr")
+}
+
+interest_area_effects <- function(selected_moment) {
+  interest_area_results[[selected_moment]]$fixed_effects %>%
+    transmute(Term = term_labels(term), Estimate = number(estimate, 3), SE = number(se, 3),
+              z = number(z), p = p_value(p)) %>%
+    kable(align = "lrrrr")
+}
 memory_all <- read_csv(here("data", "tidy", "working_memory_scores.csv"), show_col_types = FALSE)
 memory_used <- memory_all %>% filter(nback_valid, participant %in% trials$participant)
 memory_not_valid <- memory_all %>% filter(!nback_valid) %>% pull(participant)
@@ -78,23 +139,33 @@ inhibition_not_valid <- memory_all %>% filter(!flanker_valid) %>% pull(participa
 participants_no_inhibition <- setdiff(unique(trials$participant), inhibition_used$participant)
 ```
 
-The button-press accuracy for the same sessions is on the [accuracy page](index.html).
+The accuracy and reaction times for the same sessions are on the [behavioral results page](index.html).
+
+## Summary of significant effects
+
+Effects with *p* < .05. All effects, significant or not, are reported in the sections below.
+
+**Suffix onset**
+
+`r summary_bullets(suffix, "Suffix onset")`
+
+**Subject noun onset**
+
+`r summary_bullets(noun, "Subject noun onset")`
 
 ## Data
 
-- Eye movements were recorded in `r nrow(sessions)` sessions (`r sum(sessions$test == "pre")` pre-tests and `r sum(sessions$test == "post")` post-tests) from `r n_distinct(sessions$participant)` participants, with `r nrow(trials) / nrow(sessions)` experimental trials per session.
-- Participants saw two pictures, one for the present tense and one for the past tense, and heard a sentence with a paroxytone verb in the present tense (*FIRma*) or an oxytone verb in the past tense (*firMÓ*).
-- Fixations were time-locked to two moments in each sentence, the onset of the verb suffix and the onset of the subject noun. The two moments were analyzed separately.
+We recorded eye movements in `r nrow(sessions)` sessions (`r sum(sessions$test == "pre")` pre-tests, `r sum(sessions$test == "post")` post-tests) from `r n_distinct(sessions$participant)` participants, with `r nrow(experimental_trials) / nrow(sessions)` experimental trials per session. Participants saw a present-tense picture and a past-tense picture while hearing a sentence with a paroxytone verb (*FIRma*) or an oxytone verb (*firMÓ*). We analyzed target fixations around the onset of the verb suffix and, in a separate analysis, around the onset of the subject noun.
+
+The data were processed in EyeLink Data Viewer (SR Research). Around suffix onset, `r location_percent("target")`% of the samples were on the target, `r location_percent("distractor")`% on the distractor, `r location_percent("elsewhere_on_screen")`% on the screen but on neither picture, `r location_percent("off_screen")`% off the screen, and `r location_percent("blink")`% were blinks. Off-screen samples and blinks were excluded.
 
 ## Statistical analysis
 
-The eye-tracking data were downsampled to bins of `r bin_width` ms. The time course of target fixations was analyzed from `r abs(window_start)` ms before to `r window_end` ms after each moment, and fixation probabilities were estimated `r estimate_time` ms after each moment, which is the approximate time needed to launch a saccade after hearing a stimulus. Fixations on the target and on the distractor in each bin of each trial were transformed with the empirical logit, log((target + 0.5) / (distractor + 0.5)). The time course was analyzed with growth curve analysis using linear mixed-effects models (lme4 in R), with linear, quadratic, and cubic orthogonal polynomials of time. The fixed effects were lexical stress (paroxytone, oxytone) and test (pre-test, post-test) on all time terms. Working memory and inhibitory control were added in two separate sets of models, on all time terms. Stress and test were sum-coded (paroxytone = -1, oxytone = 1, pre-test = -1, post-test = 1), and working memory and inhibitory control were standardized (*M* = 0, *SD* = 1). The random effects were by-participant intercepts and slopes for stress and for linear time, and by-item intercepts. By-participant slopes for quadratic and cubic time and by-item slopes for the time terms were not included because the models with those random effects had singular fits. Main effects and interactions were assessed with nested model comparisons (likelihood ratio tests). The *p* values of the fixed effects are from the normal approximation of the *t* values.
-
-Working memory was measured with a 2-back task. The working memory score is the hit rate minus the false alarm rate in the two blocks after the training block. A score is not used when the participant has no hits in those two blocks. Inhibitory control was measured with a flanker task. The inhibition score is the flanker effect, the mean reaction time on incompatible trials minus the mean reaction time on compatible trials, and a larger flanker effect indicates more interference from the flankers. A flanker effect is not used when flanker accuracy is below `r flanker_minimum_accuracy`%. The models with working memory include the `r suffix$working_memory$participants` participants with eye-tracking data and a working memory score, the models with inhibitory control include the `r suffix$inhibition$participants` participants with eye-tracking data and an inhibition score, and the models without either score include all `r suffix$participants` participants.
+The time course of target fixations was analyzed using growth curve analysis (GCA). The data were downsampled to bins of `r bin_width` ms and transformed using the empirical logit. We modeled the time course from `r abs(window_start)` ms before to `r window_end` ms after each onset using linear, quadratic, and cubic orthogonal polynomials, with fixed effects of lexical stress (paroxytone, oxytone) and test (pre-test, post-test) on all time terms. Stress and test were sum-coded, and working memory and inhibitory control were standardized. All models included by-participant random intercepts and slopes for stress and linear time, and by-item random intercepts. Main effects and interactions were assessed using nested model comparisons. We report target fixations `r estimate_time` ms after each onset, the approximate time needed to launch a saccade.
 
 ## Time course of target fixations
 
-Percentage of on-screen samples on the target picture in `r bin_width` ms bins, with the mean and standard error across participants.
+Mean percentage of on-screen samples on the target (±*SE*) in `r bin_width` ms bins.
 
 ```{r figure-time-course-suffix, fig.width = 7, fig.height = 4}
 figure_suffix
@@ -106,27 +177,25 @@ figure_noun
 
 ## Suffix onset
 
-The models include `r suffix$observations` observations from `r suffix$participants` participants.
-
 `r comparison_sentences(suffix$comparisons)`
 
 ```{r suffix-comparisons}
 comparison_table(suffix$comparisons)
 ```
 
-Fixed effects of the model with stress, test, and their interaction on all time terms.
+Fixed effects of the full model.
 
 ```{r suffix-effects}
 effects_table(suffix$fixed_effects)
 ```
 
-Probability of target fixations `r estimate_time` ms after suffix onset, with lower and upper bounds of the 95% confidence interval.
+Model estimates of the probability of fixating the target `r estimate_time` ms after suffix onset (95% CI).
 
 ```{r suffix-estimates}
 estimates_table(suffix$estimates_200)
 ```
 
-Lines are model estimates, ribbons are ±*SE*, and points are observed means. The horizontal white line is 50% (chance) and the vertical white line is `r estimate_time` ms after suffix onset.
+Growth curve estimates of target fixations (±*SE*). Points are observed means. The white lines mark chance (50%) and `r estimate_time` ms after onset.
 
 ```{r figure-growth-curve-suffix, fig.width = 7, fig.height = 4}
 figure_growth_curve_suffix
@@ -134,21 +203,19 @@ figure_growth_curve_suffix
 
 ## Subject noun onset
 
-The models include `r noun$observations` observations from `r noun$participants` participants.
-
 `r comparison_sentences(noun$comparisons)`
 
 ```{r noun-comparisons}
 comparison_table(noun$comparisons)
 ```
 
-Fixed effects of the model with stress, test, and their interaction on all time terms.
+Fixed effects of the full model.
 
 ```{r noun-effects}
 effects_table(noun$fixed_effects)
 ```
 
-Probability of target fixations `r estimate_time` ms after subject noun onset, with lower and upper bounds of the 95% confidence interval.
+Model estimates of the probability of fixating the target `r estimate_time` ms after subject noun onset (95% CI).
 
 ```{r noun-estimates}
 estimates_table(noun$estimates_200)
@@ -158,11 +225,33 @@ estimates_table(noun$estimates_200)
 figure_growth_curve_noun
 ```
 
+## Fixations 200 ms after each onset
+
+We also analyzed the fixation in the 10 ms window from 200 to 210 ms after each onset (Interest Area reports) using logistic mixed-effects models with fixed effects of stress and test and by-participant and by-item random intercepts. Trials with no fixation on either picture in that window were excluded from the models and are listed separately.
+
+### Suffix onset
+
+```{r interest-area-suffix}
+interest_area_table("Suffix onset")
+```
+
+```{r interest-area-suffix-effects}
+interest_area_effects("Suffix onset")
+```
+
+### Subject noun onset
+
+```{r interest-area-noun}
+interest_area_table("Subject noun onset")
+```
+
+```{r interest-area-noun-effects}
+interest_area_effects("Subject noun onset")
+```
+
 ## Working memory
 
-- `r nrow(memory_used)` participants with eye-tracking data have a working memory score (*M* = `r number(mean(memory_used$nback_score))`, *SD* = `r number(sd(memory_used$nback_score))`).
-- `r length(participants_no_memory)` participants with eye-tracking data do not have a working memory score yet (`r paste(participants_no_memory, collapse = ", ")`).
-- `r length(memory_not_valid)` working memory files have no hits and are not used (`r paste(memory_not_valid, collapse = ", ")`).
+Working memory was measured with a 2-back task (hit rate minus false alarm rate). The models include the `r suffix$working_memory$participants` participants with a valid score (*M* = `r number(mean(memory_used$nback_score))`, *SD* = `r number(sd(memory_used$nback_score))`).
 
 ### Suffix onset
 
@@ -176,7 +265,7 @@ comparison_table(suffix$working_memory$comparisons)
 effects_table(suffix$working_memory$fixed_effects)
 ```
 
-Lines are model estimates at working memory scores of -1 *SD*, the mean, and +1 *SD*.
+Growth curve estimates at working memory scores of -1 *SD*, the mean, and +1 *SD*.
 
 ```{r figure-memory-suffix, fig.width = 7, fig.height = 5}
 figure_working_memory_suffix
@@ -200,9 +289,7 @@ figure_working_memory_noun
 
 ## Inhibitory control
 
-- `r nrow(inhibition_used)` participants with eye-tracking data have an inhibition score (flanker effect *M* = `r number(mean(inhibition_used$flanker_effect_ms), 0)` ms, *SD* = `r number(sd(inhibition_used$flanker_effect_ms), 0)`).
-- `r length(participants_no_inhibition)` participants with eye-tracking data do not have an inhibition score yet (`r paste(participants_no_inhibition, collapse = ", ")`).
-- `r length(inhibition_not_valid)` flanker files have an accuracy below `r flanker_minimum_accuracy`% and are not used (`r paste(inhibition_not_valid, collapse = ", ")`).
+Inhibitory control was measured with a flanker task (flanker effect, incompatible minus compatible reaction time). The models include the `r suffix$inhibition$participants` participants with a valid score (*M* = `r number(mean(inhibition_used$flanker_effect_ms), 0)` ms, *SD* = `r number(sd(inhibition_used$flanker_effect_ms), 0)`).
 
 ### Suffix onset
 
@@ -216,7 +303,7 @@ comparison_table(suffix$inhibition$comparisons)
 effects_table(suffix$inhibition$fixed_effects)
 ```
 
-Lines are model estimates at flanker effects of -1 *SD*, the mean, and +1 *SD*.
+Growth curve estimates at flanker effects of -1 *SD*, the mean, and +1 *SD*.
 
 ```{r figure-inhibition-suffix, fig.width = 7, fig.height = 5}
 figure_inhibition_suffix
@@ -240,6 +327,7 @@ figure_inhibition_noun
 
 ## Working memory and inhibition scores
 
+An n-back score is not used when the participant has no hits (`r paste(memory_not_valid, collapse = ", ")`), and a flanker effect is not used when flanker accuracy is below `r flanker_minimum_accuracy`% (`r paste(inhibition_not_valid, collapse = ", ")`). The participants without a usable working memory score are `r paste(sort(participants_no_memory), collapse = ", ")`.
 
 ```{r memory-scores}
 memory_all %>%

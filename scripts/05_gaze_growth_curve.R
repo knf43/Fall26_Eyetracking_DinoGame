@@ -13,17 +13,9 @@ stress_colors <- c("Paroxytone" = "#0072B2", "Oxytone" = "#D55E00")
 proportion_breaks <- c(0.12, 0.27, 0.50, 0.73, 0.88)
 
 # data
-trials <- read_csv(here("data", "tidy", "gaze_trials.csv"), show_col_types = FALSE) %>%
-  filter(trial_type == "experimental") %>%
-  transmute(participant, test, trial, stress, item = str_sub(item, 1, 3),
-            ms_word2_C1V1, ms_word3_suffix)
+gaze_bins <- read_csv(here("data", "tidy", "gaze_bins.csv.gz"), show_col_types = FALSE)
 
-samples <- bind_rows(
-  read_csv(here("data", "tidy", "gaze_samples_pre.csv.gz"), show_col_types = FALSE),
-  read_csv(here("data", "tidy", "gaze_samples_post.csv.gz"), show_col_types = FALSE)
-) %>%
-  filter(aoi %in% c("target", "distractor")) %>%
-  inner_join(trials, by = c("participant", "test", "trial"))
+trials <- distinct(gaze_bins, participant, test, trial, item, stress)
 
 scores <- read_csv(here("data", "tidy", "working_memory_scores.csv"), show_col_types = FALSE) %>%
   filter(participant %in% trials$participant)
@@ -37,22 +29,16 @@ inhibition <- scores %>%
   transmute(participant, inhibition = as.numeric(scale(flanker_effect_ms)))
 
 # linear, quadratic and cubic orthogonal polynomials of time
-time_terms <- tibble(time = seq(window_start, window_end, bin_width))
+time_terms <- tibble(time = seq(window_start, window_end - bin_width, bin_width))
 time_terms <- bind_cols(
   time_terms,
   as_tibble(unclass(poly(time_terms$time, 3))[, 1:3], .name_repair = ~ c("ot1", "ot2", "ot3"))
 )
 
 # empirical logit of target fixations in each 50 ms bin of each trial
-elog_data <- samples %>%
-  pivot_longer(c(ms_word2_C1V1, ms_word3_suffix), names_to = "moment", values_to = "moment_ms") %>%
-  mutate(
-    moment = recode(moment, ms_word2_C1V1 = "Subject noun onset", ms_word3_suffix = "Suffix onset"),
-    time = round((ms - moment_ms) / bin_width) * bin_width
-  ) %>%
-  filter(time >= window_start, time <= window_end) %>%
-  group_by(moment, participant, test, stress, item, trial, time) %>%
-  summarise(target = sum(aoi == "target"), distractor = sum(aoi == "distractor"), .groups = "drop") %>%
+elog_data <- gaze_bins %>%
+  filter(time >= window_start, time < window_end, target + distractor > 0) %>%
+  select(moment, participant, test, stress, item, trial, time, target, distractor) %>%
   mutate(
     elog = log((target + 0.5) / (distractor + 0.5)),
     stress_sum = if_else(stress == "oxytone", 1, -1),
