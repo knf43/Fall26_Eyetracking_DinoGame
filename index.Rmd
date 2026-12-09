@@ -133,6 +133,8 @@ Reaction time is the time from sentence onset to the key press, taken from the e
 
 `r reaction_time_sentence("stress_sum", "main effect of stress")` `r reaction_time_sentence("test_sum", "main effect of test")` `r reaction_time_sentence("stress_sum:test_sum", "stress × test interaction")`
 
+The paroxytone and oxytone verbs appear in different sentences, and the oxytone sentences end `r ms(sentence_end_stress[["oxytone"]] - sentence_end_stress[["paroxytone"]])` ms later on average. The effect of stress on reaction time may therefore reflect sentence length. The effect of test is not affected, because the same sentences were used at pre-test and post-test.
+
 ```{r table-reaction-time}
 reaction_time_descriptives %>%
   transmute(

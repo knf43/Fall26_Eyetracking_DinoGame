@@ -18,8 +18,16 @@ responses <- read_tsv(here("data", "dataviewer", "trial_report_sentence_onset_to
     item = str_extract(id, "^[^_]+"),
     stress = if_else(cond == 1, "paroxytone", "oxytone"),
     accuracy = ACCURACY,
-    reaction_time = IP_DURATION
+    reaction_time = IP_DURATION,
+    sentence_end = end_sentence
   )
+
+# mean time of the end of the sentence for each verb stress
+sentence_end_stress <- responses %>%
+  distinct(item, stress, sentence_end) %>%
+  group_by(stress) %>%
+  summarize(mean_sentence_end = mean(sentence_end), .groups = "drop") %>%
+  deframe()
 
 # correct responses within 2.5 standard deviations of the mean log reaction time of the session
 reaction_time_correct <- responses %>%

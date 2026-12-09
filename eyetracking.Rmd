@@ -227,7 +227,7 @@ figure_growth_curve_noun
 
 ## Fixations 200 ms after each onset
 
-We also analyzed the fixation in the 10 ms window from 200 to 210 ms after each onset (Interest Area reports) using logistic mixed-effects models with fixed effects of stress and test and by-participant and by-item random intercepts. Trials with no fixation on either picture in that window were excluded from the models and are listed separately.
+We also analyzed the fixation in the 10 ms window from 200 to 210 ms after each onset (Interest Area reports) using logistic mixed-effects models with fixed effects of stress and test and by-participant and by-item random intercepts. Trials with no fixation on either picture in that window were excluded from the models and are listed separately.`r if (any(map_lgl(interest_area_results, "singular"))) " The model fits were singular, because the variance of a random intercept was estimated at zero."`
 
 ### Suffix onset
 
