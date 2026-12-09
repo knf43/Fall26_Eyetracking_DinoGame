@@ -17,7 +17,7 @@ library(knitr)
 options(knitr.kable.NA = "")
 source(here("scripts", "03_gaze_time_course.R"))
 source(here("scripts", "04_working_memory_scores.R"))
-source(here("scripts", "05_gaze_growth_curve.R"))
+source(here("scripts", "05_gaze_gamm.R"))
 source(here("scripts", "06_gaze_interest_area.R"))
 ```
 
@@ -28,12 +28,7 @@ p_text <- function(p) if_else(p < .001, "*p* < .001", paste0("*p* = ", str_remov
 
 term_labels <- function(term) {
   term %>%
-    str_replace_all(c(
-      "\\(Intercept\\)" = "Intercept", "ot1" = "Linear", "ot2" = "Quadratic", "ot3" = "Cubic",
-      "stress_sum" = "Stress", "test_sum" = "Test", "working_memory" = "Working memory",
-      "inhibition" = "Inhibition",
-      ":" = " x "
-    ))
+    str_replace_all(c("\\(Intercept\\)" = "Intercept", "stress_sum" = "Stress", "test_sum" = "Test", ":" = " x "))
 }
 
 effect_name <- function(label) {
@@ -43,31 +38,91 @@ effect_name <- function(label) {
 
 article <- function(effect) if_else(str_detect(effect, "^[aeiou]"), "an ", "a ")
 
-comparison_sentences <- function(comparisons, significant_only = FALSE) {
-  if (significant_only) comparisons <- filter(comparisons, p < .05)
-  if (nrow(comparisons) == 0) return("There were no significant effects.")
-  comparisons %>%
-    mutate(
-      effect = effect_name(added),
-      sentence = paste0(
-        "There was ", if_else(p < .05, article(effect), "no "), effect, " (χ²(", df, ") = ",
-        number(chi_square), ", ", p_text(p), ")."
-      )
-    ) %>%
-    pull(sentence) %>%
+ci_text <- function(estimate, se, digits = 3) {
+  paste0("95% CI [", number(estimate - 1.96 * se, digits), ", ", number(estimate + 1.96 * se, digits), "]")
+}
+
+fit_text <- function(fit) {
+  paste0("marginal *R*² = ", number(fit$marginal), ", conditional *R*² = ", number(fit$conditional))
+}
+
+# sentences for the effects of the generalized additive mixed models
+effect_phrase <- function(key, label) {
+  case_when(
+    key == "oxytone" ~ "effect of stress at pre-test",
+    key == "post" ~ "effect of test for paroxytone verbs",
+    key == "oxytone_post" ~ "stress × test interaction",
+    key == "score" ~ paste0("effect of ", label, " at pre-test for paroxytone verbs"),
+    key == "score_post" ~ paste0(label, " × test interaction"),
+    key == "score_oxytone" ~ paste0(label, " × stress interaction")
+  )
+}
+
+effect_sentences <- function(effects, label = NULL) {
+  phrase <- effect_phrase(effects$key, label)
+  paste0("There was ", if_else(effects$p < .05, article(phrase), "no "), phrase, " (edf = ", number(effects$edf),
+         ", χ² = ", number(effects$chi_square), ", ", p_text(effects$p), ").")
+}
+
+effect_comparisons <- list(
+  oxytone = "stress_pre", post = "test_paroxytone", oxytone_post = c("stress_post", "test_oxytone"),
+  score = "score_reference", score_post = c("score_pre", "score_post"),
+  score_oxytone = c("score_paroxytone", "score_oxytone")
+)
+
+# direction and size of a difference between two curves
+difference_sentence <- function(result, selected_key) {
+  comparison <- result$comparisons %>% filter(key == selected_key, time == estimate_time)
+  windows <- filter(result$windows, key == selected_key)
+  estimates <- paste0(" (estimated proportions ", estimate_time, " ms after onset, ",
+                      number(comparison$first_probability), " and ", number(comparison$second_probability), ")")
+  if (nrow(windows) == 0) {
+    return(paste0(comparison$context, ", the 95% CI of the difference in target looks ", comparison$first_label,
+                  " and ", comparison$second_label, " included zero throughout the window", estimates, "."))
+  }
+  paste0(comparison$context, ", target looks were ",
+         paste0(windows$direction, " ", comparison$first_label, " than ", comparison$second_label, " from ",
+                windows$from, " to ", windows$to, " ms", collapse = " and "),
+         " relative to onset", estimates, ".")
+}
+
+describe_effects <- function(result, label = NULL) {
+  significant <- filter(result$effects, p < .05)
+  if (nrow(significant) == 0) return("There were no significant effects.")
+  map_chr(seq_len(nrow(significant)), function(i) {
+    keys <- effect_comparisons[[significant$key[i]]]
+    paste(effect_sentences(significant[i, ], label),
+          paste(map_chr(keys, ~ difference_sentence(result, .x)), collapse = " "))
+  }) %>%
     paste(collapse = " ")
 }
 
 interest_area_sentences <- function(selected_moment) {
-  effects <- interest_area_results[[selected_moment]]$fixed_effects %>%
-    filter(term != "(Intercept)", p < .05)
+  all_effects <- interest_area_results[[selected_moment]]$fixed_effects
+  b <- set_names(all_effects$estimate, all_effects$term)
+  cell <- function(stress, test) {
+    number(plogis(b[["(Intercept)"]] + stress * b[["stress_sum"]] + test * b[["test_sum"]] +
+                    stress * test * b[["stress_sum:test_sum"]]))
+  }
+  effects <- filter(all_effects, term != "(Intercept)", p < .05)
   if (nrow(effects) == 0) return("There were no significant effects.")
   effects %>%
     mutate(
       effect = effect_name(term_labels(term)),
+      direction = case_when(
+        term == "stress_sum" ~ paste0("From 200 to 210 ms after onset, target fixations were ", if_else(estimate > 0, "more", "less"),
+                                      " likely for oxytone verbs (estimated probability ", cell(1, 0),
+                                      ") than for paroxytone verbs (", cell(-1, 0), ")."),
+        term == "test_sum" ~ paste0("From 200 to 210 ms after onset, target fixations were ", if_else(estimate > 0, "more", "less"),
+                                    " likely at post-test (estimated probability ", cell(0, 1),
+                                    ") than at pre-test (", cell(0, -1), ")."),
+        TRUE ~ paste0("From 200 to 210 ms after onset, the estimated probability of fixating the target was ", cell(-1, 1),
+                      " for paroxytone verbs and ", cell(1, 1), " for oxytone verbs at post-test, and ",
+                      cell(-1, -1), " and ", cell(1, -1), " at pre-test.")
+      ),
       sentence = paste0(
         "There was ", article(effect), effect, " (β = ", number(estimate, 3), ", *SE* = ",
-        number(se, 3), ", *z* = ", number(z), ", ", p_text(p), ")."
+        number(se, 3), ", ", ci_text(estimate, se), ", *z* = ", number(z), ", ", p_text(p), "). ", direction
       )
     ) %>%
     pull(sentence) %>%
@@ -76,32 +131,45 @@ interest_area_sentences <- function(selected_moment) {
 
 summary_bullets <- function(result, selected_moment) {
   paste(
-    paste("- Time course.", comparison_sentences(result$comparisons, significant_only = TRUE)),
-    paste("- Working memory.", comparison_sentences(result$working_memory$comparisons, significant_only = TRUE)),
-    paste("- Inhibitory control.", comparison_sentences(result$inhibition$comparisons, significant_only = TRUE)),
-    paste("- Fixations 200 ms after onset.", interest_area_sentences(selected_moment)),
+    paste("- **Time course.**", describe_effects(result)),
+    paste("- **Working memory.**", describe_effects(result$working_memory, "working memory")),
+    paste("- **Inhibitory control.**", describe_effects(result$inhibition, "the flanker effect")),
+    paste("- **Fixations in the 10 ms window from 200 to 210 ms after onset.**", interest_area_sentences(selected_moment)),
     sep = "\n"
   )
 }
 
-comparison_table <- function(comparisons) {
-  comparisons %>%
-    transmute(`Effect added` = added, `χ²` = number(chi_square), df, p = p_value(p)) %>%
+# tables
+gamm_effects_table <- function(result) {
+  result$effects %>%
+    transmute(Effect = effect, edf = number(edf), `χ²` = number(chi_square), p = p_value(p)) %>%
     kable(align = "lrrr")
 }
 
-effects_table <- function(fixed_effects) {
-  fixed_effects %>%
-    transmute(Term = term_labels(term), Estimate = number(estimate, 3), SE = number(se, 3),
-              t = number(t), p = p_value(p)) %>%
-    kable(align = "lrrrr")
+fit_sentence <- function(result) {
+  paste0("The model explained ", number(100 * result$deviance_explained, 1), "% of the deviance (AR1 ρ = ",
+         number(result$rho), ", ", result$observations, " observations from ", result$participants, " participants).")
 }
 
-estimates_table <- function(estimates) {
-  estimates %>%
-    transmute(Test = test, `Verb stress` = stress, Probability = number(probability, 3),
-              LB = number(lower, 3), UB = number(upper, 3)) %>%
-    kable(align = "llrrr")
+estimates_table <- function(result) {
+  result$estimates_200 %>%
+    label_conditions() %>%
+    transmute(Test = test, `Verb stress` = stress, Estimate = number(probability),
+              `95% CI` = paste0("[", number(lower), ", ", number(upper), "]")) %>%
+    kable(align = "llrr")
+}
+
+windows_table <- function(result) {
+  result$comparisons %>%
+    distinct(key, context, first_label, second_label) %>%
+    left_join(result$windows, by = c("key", "context", "first_label", "second_label")) %>%
+    transmute(
+      Comparison = paste0(context, ", ", str_remove(first_label, "^(for|at) "), " minus ",
+                          str_remove(second_label, "^(for|at) ")),
+      `From (ms)` = from, `To (ms)` = to,
+      Direction = if_else(is.na(direction), "No difference", str_to_sentence(direction))
+    ) %>%
+    kable(align = "lrrl")
 }
 
 suffix <- results[["Suffix onset"]]
@@ -127,8 +195,9 @@ interest_area_table <- function(selected_moment) {
 interest_area_effects <- function(selected_moment) {
   interest_area_results[[selected_moment]]$fixed_effects %>%
     transmute(Term = term_labels(term), Estimate = number(estimate, 3), SE = number(se, 3),
+              `95% CI` = paste0("[", number(estimate - 1.96 * se, 3), ", ", number(estimate + 1.96 * se, 3), "]"),
               z = number(z), p = p_value(p)) %>%
-    kable(align = "lrrrr")
+    kable(align = "lrrrrr")
 }
 memory_all <- read_csv(here("data", "tidy", "working_memory_scores.csv"), show_col_types = FALSE)
 memory_used <- memory_all %>% filter(nback_valid, participant %in% trials$participant)
@@ -143,7 +212,7 @@ The accuracy and reaction times for the same sessions are on the [behavioral res
 
 ## Summary of significant effects
 
-Effects with *p* < .05. All effects, significant or not, are reported in the sections below.
+Effects with *p* < .05, with the direction and size of each effect from the model estimates. For the time course, each effect is followed by the time window in which the 95% CI of the difference between the two curves excluded zero, and by the estimated proportions of target looks `r estimate_time` ms after onset. All effects, significant or not, are reported in the sections below.
 
 **Suffix onset**
 
@@ -161,7 +230,7 @@ The data were processed in EyeLink Data Viewer (SR Research). Around suffix onse
 
 ## Statistical analysis
 
-The time course of target fixations was analyzed using growth curve analysis (GCA). The data were downsampled to bins of `r bin_width` ms and transformed using the empirical logit. We modeled the time course from `r abs(window_start)` ms before to `r window_end` ms after each onset using linear, quadratic, and cubic orthogonal polynomials, with fixed effects of lexical stress (paroxytone, oxytone) and test (pre-test, post-test) on all time terms. Stress and test were sum-coded, and working memory and inhibitory control were standardized. All models included by-participant random intercepts and slopes for stress and linear time, and by-item random intercepts. Main effects and interactions were assessed using nested model comparisons. We report target fixations `r estimate_time` ms after each onset, the approximate time needed to launch a saccade.
+The time course of target fixations was analyzed using generalized additive mixed models (GAMMs; Wood, 2017) with the mgcv package in R. The data were downsampled to bins of `r bin_width` ms, and each bin of each trial was coded as a look to the target or a look to the distractor. We modeled the probability of a target look from `r abs(window_start)` ms before to `r window_end` ms after each onset with a logistic GAMM that included a smooth of time and binary difference smooths for lexical stress (oxytone vs. paroxytone), test (post-test vs. pre-test), and their interaction. Pre-test and paroxytone were the reference levels. The stress smooth therefore tests the effect of stress at pre-test, the test smooth tests the effect of test for paroxytone verbs, and the interaction smooth tests whether those effects differ at post-test and for oxytone verbs. Random effects were by-participant random smooths of time, by-participant random difference smooths for stress and for test, and by-item random intercepts (Sóskuthy, 2021). An AR1 error model accounted for the autocorrelation between consecutive bins of a trial (Wieling, 2018). Working memory and inhibitory control (standardized) were added in two separate sets of models as effects that vary smoothly over time, with their interactions with test and with stress. Effects were assessed with the significance tests of the difference smooths (α = .05). Difference curves with 95% confidence intervals show when two conditions differed. We report model estimates `r estimate_time` ms after each onset, the approximate time needed to launch a saccade.
 
 ## Time course of target fixations
 
@@ -177,55 +246,63 @@ figure_noun
 
 ## Suffix onset
 
-`r comparison_sentences(suffix$comparisons)`
-
-```{r suffix-comparisons}
-comparison_table(suffix$comparisons)
-```
-
-Fixed effects of the full model.
+`r paste(effect_sentences(suffix$effects), collapse = " ")` `r fit_sentence(suffix)`
 
 ```{r suffix-effects}
-effects_table(suffix$fixed_effects)
+gamm_effects_table(suffix)
 ```
 
-Model estimates of the probability of fixating the target `r estimate_time` ms after suffix onset (95% CI).
+Model estimates of the proportion of target looks `r estimate_time` ms after suffix onset.
 
 ```{r suffix-estimates}
-estimates_table(suffix$estimates_200)
+estimates_table(suffix)
 ```
 
-Growth curve estimates of target fixations (±*SE*). Points are observed means. The white lines mark chance (50%) and `r estimate_time` ms after onset.
+GAMM estimates of target looks with 95% CI. Points are observed proportions. The dashed line marks chance (50%) and the dotted line marks `r estimate_time` ms after onset.
 
-```{r figure-growth-curve-suffix, fig.width = 7, fig.height = 4}
-figure_growth_curve_suffix
+```{r figure-gamm-suffix, fig.width = 7, fig.height = 4}
+figure_gamm_suffix
+```
+
+Time windows in which the 95% CI of the difference between two curves excluded zero.
+
+```{r suffix-windows}
+windows_table(suffix)
+```
+
+```{r figure-differences-suffix, fig.width = 7, fig.height = 5}
+figure_differences_suffix
 ```
 
 ## Subject noun onset
 
-`r comparison_sentences(noun$comparisons)`
-
-```{r noun-comparisons}
-comparison_table(noun$comparisons)
-```
-
-Fixed effects of the full model.
+`r paste(effect_sentences(noun$effects), collapse = " ")` `r fit_sentence(noun)`
 
 ```{r noun-effects}
-effects_table(noun$fixed_effects)
+gamm_effects_table(noun)
 ```
 
-Model estimates of the probability of fixating the target `r estimate_time` ms after subject noun onset (95% CI).
+Model estimates of the proportion of target looks `r estimate_time` ms after subject noun onset.
 
 ```{r noun-estimates}
-estimates_table(noun$estimates_200)
+estimates_table(noun)
 ```
 
-```{r figure-growth-curve-noun, fig.width = 7, fig.height = 4}
-figure_growth_curve_noun
+```{r figure-gamm-noun, fig.width = 7, fig.height = 4}
+figure_gamm_noun
 ```
 
-## Fixations 200 ms after each onset
+Time windows in which the 95% CI of the difference between two curves excluded zero.
+
+```{r noun-windows}
+windows_table(noun)
+```
+
+```{r figure-differences-noun, fig.width = 7, fig.height = 5}
+figure_differences_noun
+```
+
+## Fixations in the 10 ms window from 200 to 210 ms after each onset
 
 We also analyzed the fixation in the 10 ms window from 200 to 210 ms after each onset (Interest Area reports) using logistic mixed-effects models with fixed effects of stress and test and by-participant and by-item random intercepts. Trials with no fixation on either picture in that window were excluded from the models and are listed separately.`r if (any(map_lgl(interest_area_results, "singular"))) " The model fits were singular, because the variance of a random intercept was estimated at zero."`
 
@@ -239,6 +316,8 @@ interest_area_table("Suffix onset")
 interest_area_effects("Suffix onset")
 ```
 
+Model fit was `r fit_text(interest_area_results[["Suffix onset"]]$fit)`.
+
 ### Subject noun onset
 
 ```{r interest-area-noun}
@@ -249,42 +328,46 @@ interest_area_table("Subject noun onset")
 interest_area_effects("Subject noun onset")
 ```
 
+Model fit was `r fit_text(interest_area_results[["Subject noun onset"]]$fit)`.
+
 ## Working memory
 
 Working memory was measured with a 2-back task (hit rate minus false alarm rate). The models include the `r suffix$working_memory$participants` participants with a valid score (*M* = `r number(mean(memory_used$nback_score))`, *SD* = `r number(sd(memory_used$nback_score))`).
 
 ### Suffix onset
 
-`r comparison_sentences(suffix$working_memory$comparisons)`
-
-```{r suffix-memory-comparisons}
-comparison_table(suffix$working_memory$comparisons)
-```
+`r paste(effect_sentences(suffix$working_memory$effects, "working memory"), collapse = " ")` `r fit_sentence(suffix$working_memory)`
 
 ```{r suffix-memory-effects}
-effects_table(suffix$working_memory$fixed_effects)
+gamm_effects_table(suffix$working_memory)
 ```
 
-Growth curve estimates at working memory scores of -1 *SD*, the mean, and +1 *SD*.
+GAMM estimates at working memory scores of -1 *SD*, the mean, and +1 *SD*.
 
 ```{r figure-memory-suffix, fig.width = 7, fig.height = 5}
 figure_working_memory_suffix
 ```
 
-### Subject noun onset
+Time windows in which the 95% CI of the difference between a working memory score 1 *SD* above and 1 *SD* below the mean excluded zero.
 
-`r comparison_sentences(noun$working_memory$comparisons)`
-
-```{r noun-memory-comparisons}
-comparison_table(noun$working_memory$comparisons)
+```{r suffix-memory-windows}
+windows_table(suffix$working_memory)
 ```
 
+### Subject noun onset
+
+`r paste(effect_sentences(noun$working_memory$effects, "working memory"), collapse = " ")` `r fit_sentence(noun$working_memory)`
+
 ```{r noun-memory-effects}
-effects_table(noun$working_memory$fixed_effects)
+gamm_effects_table(noun$working_memory)
 ```
 
 ```{r figure-memory-noun, fig.width = 7, fig.height = 5}
 figure_working_memory_noun
+```
+
+```{r noun-memory-windows}
+windows_table(noun$working_memory)
 ```
 
 ## Inhibitory control
@@ -293,36 +376,36 @@ Inhibitory control was measured with a flanker task (flanker effect, incompatibl
 
 ### Suffix onset
 
-`r comparison_sentences(suffix$inhibition$comparisons)`
-
-```{r suffix-inhibition-comparisons}
-comparison_table(suffix$inhibition$comparisons)
-```
+`r paste(effect_sentences(suffix$inhibition$effects, "the flanker effect"), collapse = " ")` `r fit_sentence(suffix$inhibition)`
 
 ```{r suffix-inhibition-effects}
-effects_table(suffix$inhibition$fixed_effects)
+gamm_effects_table(suffix$inhibition)
 ```
 
-Growth curve estimates at flanker effects of -1 *SD*, the mean, and +1 *SD*.
+GAMM estimates at flanker effects of -1 *SD*, the mean, and +1 *SD*.
 
 ```{r figure-inhibition-suffix, fig.width = 7, fig.height = 5}
 figure_inhibition_suffix
 ```
 
-### Subject noun onset
-
-`r comparison_sentences(noun$inhibition$comparisons)`
-
-```{r noun-inhibition-comparisons}
-comparison_table(noun$inhibition$comparisons)
+```{r suffix-inhibition-windows}
+windows_table(suffix$inhibition)
 ```
 
+### Subject noun onset
+
+`r paste(effect_sentences(noun$inhibition$effects, "the flanker effect"), collapse = " ")` `r fit_sentence(noun$inhibition)`
+
 ```{r noun-inhibition-effects}
-effects_table(noun$inhibition$fixed_effects)
+gamm_effects_table(noun$inhibition)
 ```
 
 ```{r figure-inhibition-noun, fig.width = 7, fig.height = 5}
 figure_inhibition_noun
+```
+
+```{r noun-inhibition-windows}
+windows_table(noun$inhibition)
 ```
 
 ## Working memory and inhibition scores

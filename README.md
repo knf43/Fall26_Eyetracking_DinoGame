@@ -7,7 +7,7 @@ This repository has the button-press accuracy from the eye-tracking task, the ga
 ## Pages
 
 - `index.Rmd` is the behavioral results page (`index.html`), with accuracy and reaction time.
-- `eyetracking.Rmd` is the eye-tracking page (`eyetracking.html`), with the time course of target fixations, the growth curve analysis, the fixations 200 ms after each moment, working memory, and inhibitory control.
+- `eyetracking.Rmd` is the eye-tracking page (`eyetracking.html`), with the time course of target fixations, the generalized additive mixed models, the fixations 200 ms after each moment, working memory, and inhibitory control.
 
 ## Folders
 
@@ -17,7 +17,7 @@ This repository has the button-press accuracy from the eye-tracking task, the ga
 - `data/dataviewer/` has the four reports exported from EyeLink Data Viewer, two Time Course (Binning) reports and two Interest Area reports, one of each for suffix onset and for subject noun onset, and a Trial Report with the time from sentence onset to the key press.
 - `data/tidy/gaze_bins.csv.gz` has one row per 50 ms bin of each experimental trial, with the number of samples on the target, on the distractor, elsewhere on the screen, off the screen, and in blinks. `time` is the start of the bin in ms from the moment.
 - `data/tidy/gaze_time_course.csv` has the percentage of target fixations in 50 ms bins for each participant.
-- `data/tidy/gaze_growth_curve_data.csv.gz` has the empirical logit of target fixations in each bin of each trial.
+- `data/tidy/gaze_gamm_data.csv.gz` has one row per 50 ms bin of each trial in the analysis window, coded as a look to the target or to the distractor.
 - `data/tidy/gaze_interest_area.csv` has one row per experimental trial and moment with the picture fixated from 200 to 210 ms after the moment.
 - `data/tidy/working_memory_scores.csv` has one row per participant with the n-back score (working memory) and the flanker effect (inhibitory control).
 - `figures/` has the figures as png files.
@@ -29,8 +29,9 @@ This repository has the button-press accuracy from the eye-tracking task, the ga
 - `scripts/02_button_press_descriptives.R` calculates the accuracy descriptive statistics and makes the figure.
 - `scripts/03_gaze_time_course.R` reads the Data Viewer time course reports and makes the time course figures.
 - `scripts/04_working_memory_scores.R` reads the working memory files and writes the scores.
-- `scripts/05_gaze_growth_curve.R` fits the growth curve models and makes the model figures.
+- `scripts/05_gaze_gamm.R` fits the generalized additive mixed models (mgcv) and makes the model figures.
 - `scripts/06_gaze_interest_area.R` reads the Data Viewer interest area reports and fits the models of the fixations 200 ms after each moment.
+- `scripts/model_fit.R` has the function that calculates marginal and conditional R² for the models.
 - `scripts/07_reaction_time.R` reads the Data Viewer trial report and analyzes the reaction times of the correct responses.
 
 ## Updating

@@ -3,6 +3,9 @@ library(tidyverse)
 library(here)
 library(lme4)
 
+# functions
+source(here("scripts", "model_fit.R"))
+
 # configuration
 outlier_sd <- 2.5
 
@@ -79,6 +82,8 @@ reaction_time_model <- lmer(
   log_reaction_time ~ stress_sum * test_sum + (1 | participant) + (1 | item),
   data = reaction_time_data, REML = FALSE
 )
+
+reaction_time_fit <- model_fit(reaction_time_model)
 
 reaction_time_effects <- coef(summary(reaction_time_model)) %>%
   as_tibble(rownames = "term") %>%

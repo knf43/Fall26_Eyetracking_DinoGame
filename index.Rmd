@@ -45,10 +45,16 @@ ms <- function(x) formatC(x, format = "f", digits = 0, big.mark = ",")
 get_reaction_time <- function(level, stress_level) {
   reaction_time_descriptives %>% filter(test == level, stress == stress_level) %>% pull(mean) %>% ms()
 }
-reaction_time_sentence <- function(selected_term, effect) {
+reaction_time_sentence <- function(selected_term, effect, low = NULL, high = NULL) {
   row <- filter(reaction_time_effects, term == selected_term)
-  paste0("There was ", if_else(row$p < .05, "a ", "no "), effect, " (β = ", number(row$estimate, 3),
-         ", *SE* = ", number(row$se, 3), ", *t* = ", number(row$t), ", ", p_text(row$p), ").")
+  intercept <- filter(reaction_time_effects, term == "(Intercept)")$estimate
+  sentence <- paste0("There was ", if_else(row$p < .05, "a ", "no "), effect, " (β = ", number(row$estimate, 3),
+                     ", *SE* = ", number(row$se, 3), ", 95% CI [", number(row$estimate - 1.96 * row$se, 3), ", ",
+                     number(row$estimate + 1.96 * row$se, 3), "], *t* = ", number(row$t), ", ", p_text(row$p), ").")
+  if (row$p >= .05 || is.null(low)) return(sentence)
+  paste0(sentence, " Responses were ", if_else(row$estimate < 0, "faster", "slower"), " ", high,
+         " (model estimate ", ms(exp(intercept + row$estimate)), " ms) than ", low, " (",
+         ms(exp(intercept - row$estimate)), " ms).")
 }
 ```
 
@@ -131,7 +137,7 @@ descriptives_both_tests %>%
 
 Reaction time is the time from sentence onset to the key press, taken from the eye-tracking recording (EyeLink Data Viewer trial report). We analyzed the correct responses (`r reaction_time_counts$correct` of `r reaction_time_counts$responses`). Reaction times were log-transformed, and responses more than `r outlier_sd` *SD* from the mean of each session were removed (`r reaction_time_counts$outliers` responses, `r number(100 * reaction_time_counts$outliers / reaction_time_counts$correct, 1)`%). Log reaction times were analyzed with a linear mixed-effects model with fixed effects of stress and test (sum-coded, paroxytone = -1, oxytone = 1, pre-test = -1, post-test = 1) and by-participant and by-item random intercepts.
 
-`r reaction_time_sentence("stress_sum", "main effect of stress")` `r reaction_time_sentence("test_sum", "main effect of test")` `r reaction_time_sentence("stress_sum:test_sum", "stress × test interaction")`
+`r reaction_time_sentence("stress_sum", "main effect of stress", "for paroxytone verbs", "for oxytone verbs")` `r reaction_time_sentence("test_sum", "main effect of test", "at pre-test", "at post-test")` `r reaction_time_sentence("stress_sum:test_sum", "stress × test interaction")` Model fit was marginal *R*² = `r number(reaction_time_fit$marginal)`, conditional *R*² = `r number(reaction_time_fit$conditional)`.
 
 The paroxytone and oxytone verbs appear in different sentences, and the oxytone sentences end `r ms(sentence_end_stress[["oxytone"]] - sentence_end_stress[["paroxytone"]])` ms later on average. The effect of stress on reaction time may therefore reflect sentence length. The effect of test is not affected, because the same sentences were used at pre-test and post-test.
 
@@ -152,10 +158,12 @@ reaction_time_descriptives %>%
 reaction_time_effects %>%
   transmute(
     Term = str_replace_all(term, c("\\(Intercept\\)" = "Intercept", "stress_sum" = "Stress", "test_sum" = "Test", ":" = " x ")),
-    Estimate = number(estimate, 3), SE = number(se, 3), t = number(t),
+    Estimate = number(estimate, 3), SE = number(se, 3),
+    `95% CI` = paste0("[", number(estimate - 1.96 * se, 3), ", ", number(estimate + 1.96 * se, 3), "]"),
+    t = number(t),
     p = if_else(p < .001, "< .001", str_remove(formatC(p, format = "f", digits = 3), "^0"))
   ) %>%
-  kable(align = "lrrrr")
+  kable(align = "lrrrrr")
 ```
 
 ```{r figure-reaction-time, fig.width = 5.5, fig.height = 4}

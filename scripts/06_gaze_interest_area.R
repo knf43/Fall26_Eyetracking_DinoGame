@@ -3,6 +3,9 @@ library(tidyverse)
 library(here)
 library(lme4)
 
+# functions
+source(here("scripts", "model_fit.R"))
+
 # configuration
 interest_area_reports <- c(
   "Suffix onset" = "interest_area_suffix_onset_200to210.txt",
@@ -67,6 +70,7 @@ fit_interest_area_model <- function(selected_moment) {
   list(
     observations = nrow(model_data),
     participants = n_distinct(model_data$participant),
+    fit = model_fit(model),
     singular = isSingular(model),
     fixed_effects = coef(summary(model)) %>%
       as_tibble(rownames = "term") %>%
