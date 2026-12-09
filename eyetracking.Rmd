@@ -134,6 +134,7 @@ summary_bullets <- function(result, selected_moment) {
     paste("- **Time course.**", describe_effects(result)),
     paste("- **Working memory.**", describe_effects(result$working_memory, "working memory")),
     paste("- **Inhibitory control.**", describe_effects(result$inhibition, "the flanker effect")),
+    paste("- **Game playtime.**", describe_effects(result$playtime, "game playtime")),
     paste("- **Fixations in the 10 ms window from 200 to 210 ms after onset.**", interest_area_sentences(selected_moment)),
     sep = "\n"
   )
@@ -206,6 +207,8 @@ participants_no_memory <- setdiff(unique(trials$participant), memory_used$partic
 inhibition_used <- memory_all %>% filter(flanker_valid, participant %in% trials$participant)
 inhibition_not_valid <- memory_all %>% filter(!flanker_valid) %>% pull(participant)
 participants_no_inhibition <- setdiff(unique(trials$participant), inhibition_used$participant)
+post_test_participants <- sessions %>% filter(test == "post") %>% pull(participant)
+playtime_used <- filter(playtime_minutes, participant %in% post_test_participants)
 ```
 
 The accuracy and reaction times for the same sessions are on the [behavioral results page](index.html).
@@ -230,7 +233,7 @@ The data were processed in EyeLink Data Viewer (SR Research). Around suffix onse
 
 ## Statistical analysis
 
-The time course of target fixations was analyzed using generalized additive mixed models (GAMMs; Wood, 2017) with the mgcv package in R. The data were downsampled to bins of `r bin_width` ms, and each bin of each trial was coded as a look to the target or a look to the distractor. We modeled the probability of a target look from `r abs(window_start)` ms before to `r window_end` ms after each onset with a logistic GAMM that included a smooth of time and binary difference smooths for lexical stress (oxytone vs. paroxytone), test (post-test vs. pre-test), and their interaction. Pre-test and paroxytone were the reference levels. The stress smooth therefore tests the effect of stress at pre-test, the test smooth tests the effect of test for paroxytone verbs, and the interaction smooth tests whether those effects differ at post-test and for oxytone verbs. Random effects were by-participant random smooths of time, by-participant random difference smooths for stress and for test, and by-item random intercepts (Sóskuthy, 2021). An AR1 error model accounted for the autocorrelation between consecutive bins of a trial (Wieling, 2018). Working memory and inhibitory control (standardized) were added in two separate sets of models as effects that vary smoothly over time, with their interactions with test and with stress. Effects were assessed with the significance tests of the difference smooths (α = .05). Difference curves with 95% confidence intervals show when two conditions differed. We report model estimates `r estimate_time` ms after each onset, the approximate time needed to launch a saccade.
+The time course of target fixations was analyzed using generalized additive mixed models (GAMMs; Wood, 2017) with the mgcv package in R. The data were downsampled to bins of `r bin_width` ms, and each bin of each trial was coded as a look to the target or a look to the distractor. We modeled the probability of a target look from `r abs(window_start)` ms before to `r window_end` ms after each onset with a logistic GAMM that included a smooth of time and binary difference smooths for lexical stress (oxytone vs. paroxytone), test (post-test vs. pre-test), and their interaction. Pre-test and paroxytone were the reference levels. The stress smooth therefore tests the effect of stress at pre-test, the test smooth tests the effect of test for paroxytone verbs, and the interaction smooth tests whether those effects differ at post-test and for oxytone verbs. Random effects were by-participant random smooths of time, by-participant random difference smooths for stress and for test, and by-item random intercepts (Sóskuthy, 2021). An AR1 error model accounted for the autocorrelation between consecutive bins of a trial (Wieling, 2018). Working memory, inhibitory control, and game playtime (standardized) were added in three separate sets of models as effects that vary smoothly over time, with their interactions with test and with stress. Effects were assessed with the significance tests of the difference smooths (α = .05). Difference curves with 95% confidence intervals show when two conditions differed. We report model estimates `r estimate_time` ms after each onset, the approximate time needed to launch a saccade.
 
 ## Time course of target fixations
 
@@ -406,6 +409,46 @@ figure_inhibition_noun
 
 ```{r noun-inhibition-windows}
 windows_table(noun$inhibition)
+```
+
+## Game playtime
+
+Game playtime is the total number of minutes each participant played the game between the pre-test and the post-test. Participants were asked to play at least 10 minutes a day on 10 days. The models include the `r suffix$playtime$participants` participants who completed the post-test (*M* = `r number(mean(playtime_used$playtime_minutes), 0)` minutes, *Mdn* = `r number(median(playtime_used$playtime_minutes), 0)`, *SD* = `r number(sd(playtime_used$playtime_minutes), 0)`, range `r min(playtime_used$playtime_minutes)` to `r max(playtime_used$playtime_minutes)`). The game playtime × test interaction tests whether the change from pre-test to post-test differed with the amount of playtime.
+
+### Suffix onset
+
+`r paste(effect_sentences(suffix$playtime$effects, "game playtime"), collapse = " ")` `r fit_sentence(suffix$playtime)`
+
+```{r suffix-playtime-effects}
+gamm_effects_table(suffix$playtime)
+```
+
+GAMM estimates at game playtimes of -1 *SD*, the mean, and +1 *SD*.
+
+```{r figure-playtime-suffix, fig.width = 7, fig.height = 5}
+figure_playtime_suffix
+```
+
+Time windows in which the 95% CI of the difference between a game playtime 1 *SD* above and 1 *SD* below the mean excluded zero.
+
+```{r suffix-playtime-windows}
+windows_table(suffix$playtime)
+```
+
+### Subject noun onset
+
+`r paste(effect_sentences(noun$playtime$effects, "game playtime"), collapse = " ")` `r fit_sentence(noun$playtime)`
+
+```{r noun-playtime-effects}
+gamm_effects_table(noun$playtime)
+```
+
+```{r figure-playtime-noun, fig.width = 7, fig.height = 5}
+figure_playtime_noun
+```
+
+```{r noun-playtime-windows}
+windows_table(noun$playtime)
 ```
 
 ## Working memory and inhibition scores

@@ -29,11 +29,20 @@ inhibition <- scores %>%
   filter(flanker_valid) %>%
   transmute(participant, inhibition = as.numeric(scale(flanker_effect_ms)))
 
+# total minutes of game play between the pre-test and the post-test
+playtime_minutes <- read_csv(here("data", "raw", "game_playtime.csv"), show_col_types = FALSE) %>%
+  group_by(participant) %>%
+  summarise(playtime_minutes = sum(minutes), playtime_days = sum(minutes > 0), .groups = "drop")
+
+playtime <- playtime_minutes %>%
+  transmute(participant, playtime = as.numeric(scale(playtime_minutes)))
+
 # one row per 50 ms bin of each trial, coded as a look to the target or to the distractor
 gamm_data <- gaze_bins %>%
   filter(time >= window_start, time < window_end, target != distractor) %>%
   left_join(working_memory, by = "participant") %>%
   left_join(inhibition, by = "participant") %>%
+  left_join(playtime, by = "participant") %>%
   arrange(moment, session, trial, time) %>%
   group_by(moment, session, trial) %>%
   mutate(trial_start = row_number() == 1) %>%
@@ -242,7 +251,8 @@ analyze_moment <- function(selected_moment) {
       group_by(oxytone, post, time) %>%
       summarise(proportion = mean(target_look), .groups = "drop"),
     working_memory = analyze_score(data_all, "working_memory", "working memory score"),
-    inhibition = analyze_score(data_all, "inhibition", "flanker effect")
+    inhibition = analyze_score(data_all, "inhibition", "flanker effect"),
+    playtime = analyze_score(data_all, "playtime", "game playtime")
   )
 }
 
@@ -354,4 +364,14 @@ ggsave(here("figures", "gamm_inhibition_suffix_onset.png"), figure_inhibition_su
 figure_inhibition_noun <- plot_score("Subject noun onset", "inhibition", "Flanker effect")
 figure_inhibition_noun
 ggsave(here("figures", "gamm_inhibition_subject_noun_onset.png"), figure_inhibition_noun,
+       width = 7, height = 5, dpi = 300, bg = "white")
+
+figure_playtime_suffix <- plot_score("Suffix onset", "playtime", "Game playtime")
+figure_playtime_suffix
+ggsave(here("figures", "gamm_playtime_suffix_onset.png"), figure_playtime_suffix,
+       width = 7, height = 5, dpi = 300, bg = "white")
+
+figure_playtime_noun <- plot_score("Subject noun onset", "playtime", "Game playtime")
+figure_playtime_noun
+ggsave(here("figures", "gamm_playtime_subject_noun_onset.png"), figure_playtime_noun,
        width = 7, height = 5, dpi = 300, bg = "white")
