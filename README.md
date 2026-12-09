@@ -18,7 +18,7 @@ This repository has the button-press accuracy from the eye-tracking task, the ga
 - `data/tidy/gaze_bins.csv.gz` has one row per 50 ms bin of each experimental trial, with the number of samples on the target, on the distractor, elsewhere on the screen, off the screen, and in blinks. `time` is the start of the bin in ms from the moment.
 - `data/tidy/gaze_time_course.csv` has the percentage of target fixations in 50 ms bins for each participant.
 - `data/tidy/gaze_gamm_data.csv.gz` has one row per 50 ms bin of each trial in the analysis window, coded as a look to the target or to the distractor.
-- `data/tidy/gaze_interest_area.csv` has one row per experimental trial and moment with the picture fixated from 200 to 210 ms after the moment.
+- `data/tidy/gaze_interest_area.csv` has one row per experimental trial and moment with the word on the screen (*presente* or *pasado*) fixated from 200 to 210 ms after the moment.
 - `data/raw/game_playtime.csv` has the minutes each participant played the game on each day, copied from the game tracker by participant number. It has the participants who completed the post-test. To add a participant, add one row per day with `participant`, `date` and `minutes`.
 - `data/tidy/working_memory_scores.csv` has one row per participant with the n-back score (working memory) and the flanker effect (inhibitory control).
 - `figures/` has the figures as png files.

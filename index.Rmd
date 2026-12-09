@@ -62,7 +62,7 @@ The eye-tracking results for the same sessions are on the [eye-tracking page](ey
 
 ## Task and data
 
-- Participants heard `r trials_per_session` Spanish sentences in each session (`r trials_per_session / 2` with a paroxytone verb in the present tense, such as *cambia*, and `r trials_per_session / 2` with an oxytone verb in the past tense, such as *cambió*) and pressed a key to choose the tense. Chance accuracy is `r chance`%.
+- Participants heard `r trials_per_session` Spanish sentences in each session (`r trials_per_session / 2` with a paroxytone verb in the present tense, such as *cambia*, and `r trials_per_session / 2` with an oxytone verb in the past tense, such as *cambió*) and pressed a key to choose the tense. The words *presente* and *pasado* were on the left and right sides of the screen (counterbalanced). Chance accuracy is `r chance`%.
 - The four practice trials at the start of each session are not included.
 - Pre-test: `r get_test(descriptives_test, "Pre-test", participants)` participants. Post-test: `r get_test(descriptives_test, "Post-test", participants)` participants so far. `r length(participants_both_tests)` participants have both tests and `r n_no_post` have a pre-test only.
 - A participant with `r above_chance_cutoff` or more correct of `r trials_per_session` is above chance (one-sided binomial test, *p* < .05).

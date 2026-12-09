@@ -28,7 +28,7 @@ read_interest_area_report <- function(file) {
 trials <- read_csv(here("data", "tidy", "gaze_bins.csv.gz"), show_col_types = FALSE) %>%
   distinct(moment, session, participant, test, trial, item, stress)
 
-# picture fixated from 200 to 210 ms after each moment
+# word fixated from 200 to 210 ms after each moment
 interest_area_data <- map_dfr(interest_area_reports, read_interest_area_report, .id = "moment") %>%
   right_join(trials, by = c("moment", "session", "trial")) %>%
   mutate(
@@ -36,7 +36,7 @@ interest_area_data <- map_dfr(interest_area_reports, read_interest_area_report, 
     fixation = case_when(
       target_ms > distractor_ms ~ "Target",
       distractor_ms > target_ms ~ "Distractor",
-      TRUE ~ "Neither picture"
+      TRUE ~ "Neither word"
     ),
     stress_sum = if_else(stress == "oxytone", 1, -1),
     test_sum = if_else(test == "post", 1, -1),
@@ -54,15 +54,15 @@ interest_area_descriptives <- interest_area_data %>%
     trials = n(),
     target = sum(fixation == "Target"),
     distractor = sum(fixation == "Distractor"),
-    neither = sum(fixation == "Neither picture"),
+    neither = sum(fixation == "Neither word"),
     proportion_target = target / (target + distractor),
     .groups = "drop"
   )
 
-# models of target fixations on the trials with a fixation on one of the two pictures
+# models of target fixations on the trials with a fixation on one of the two words
 fit_interest_area_model <- function(selected_moment) {
   model_data <- interest_area_data %>%
-    filter(moment == selected_moment, fixation != "Neither picture") %>%
+    filter(moment == selected_moment, fixation != "Neither word") %>%
     mutate(target_fixation = as.integer(fixation == "Target"))
   model <- glmer(target_fixation ~ stress_sum * test_sum + (1 | participant) + (1 | item),
                  data = model_data, family = binomial,

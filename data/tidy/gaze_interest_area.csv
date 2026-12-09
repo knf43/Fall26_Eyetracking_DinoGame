@@ -1,16 +1,16 @@
 moment,session,trial,target_ms,distractor_ms,participant,test,item,stress,fixation,stress_sum,test_sum
 Suffix onset,2040,5,0,10,204,Post-test,S01,Paroxytone,Distractor,-1,1
-Suffix onset,2040,6,0,0,204,Post-test,S02,Oxytone,Neither picture,1,1
+Suffix onset,2040,6,0,0,204,Post-test,S02,Oxytone,Neither word,1,1
 Suffix onset,2040,7,0,10,204,Post-test,S12,Oxytone,Distractor,1,1
 Suffix onset,2040,8,0,10,204,Post-test,S03,Paroxytone,Distractor,-1,1
 Suffix onset,2040,9,0,10,204,Post-test,S15,Paroxytone,Distractor,-1,1
-Suffix onset,2040,10,0,0,204,Post-test,S11,Paroxytone,Neither picture,-1,1
+Suffix onset,2040,10,0,0,204,Post-test,S11,Paroxytone,Neither word,-1,1
 Suffix onset,2040,11,10,0,204,Post-test,S09,Paroxytone,Target,-1,1
-Suffix onset,2040,12,0,0,204,Post-test,S16,Oxytone,Neither picture,1,1
-Suffix onset,2040,13,0,0,204,Post-test,S13,Paroxytone,Neither picture,-1,1
+Suffix onset,2040,12,0,0,204,Post-test,S16,Oxytone,Neither word,1,1
+Suffix onset,2040,13,0,0,204,Post-test,S13,Paroxytone,Neither word,-1,1
 Suffix onset,2040,14,0,10,204,Post-test,S10,Oxytone,Distractor,1,1
-Suffix onset,2040,15,0,0,204,Post-test,S08,Oxytone,Neither picture,1,1
-Suffix onset,2040,16,0,0,204,Post-test,S07,Paroxytone,Neither picture,-1,1
+Suffix onset,2040,15,0,0,204,Post-test,S08,Oxytone,Neither word,1,1
+Suffix onset,2040,16,0,0,204,Post-test,S07,Paroxytone,Neither word,-1,1
 Suffix onset,2040,17,10,0,204,Post-test,S06,Oxytone,Target,1,1
 Suffix onset,2040,18,10,0,204,Post-test,S04,Oxytone,Target,1,1
 Suffix onset,2040,19,10,0,204,Post-test,S05,Paroxytone,Target,-1,1
@@ -30,21 +30,21 @@ Suffix onset,2280,16,10,0,228,Post-test,S03,Oxytone,Target,1,1
 Suffix onset,2280,17,0,10,228,Post-test,S14,Paroxytone,Distractor,-1,1
 Suffix onset,2280,18,0,10,228,Post-test,S09,Oxytone,Distractor,1,1
 Suffix onset,2280,19,10,0,228,Post-test,S15,Oxytone,Target,1,1
-Suffix onset,2280,20,0,0,228,Post-test,S06,Paroxytone,Neither picture,-1,1
+Suffix onset,2280,20,0,0,228,Post-test,S06,Paroxytone,Neither word,-1,1
 Suffix onset,2070,5,10,0,207,Post-test,S08,Paroxytone,Target,-1,1
 Suffix onset,2070,6,0,10,207,Post-test,S11,Oxytone,Distractor,1,1
 Suffix onset,2070,7,0,10,207,Post-test,S03,Oxytone,Distractor,1,1
 Suffix onset,2070,8,10,0,207,Post-test,S13,Oxytone,Target,1,1
 Suffix onset,2070,9,10,0,207,Post-test,S02,Paroxytone,Target,-1,1
 Suffix onset,2070,10,10,0,207,Post-test,S16,Paroxytone,Target,-1,1
-Suffix onset,2070,11,0,0,207,Post-test,S07,Oxytone,Neither picture,1,1
+Suffix onset,2070,11,0,0,207,Post-test,S07,Oxytone,Neither word,1,1
 Suffix onset,2070,12,10,0,207,Post-test,S14,Paroxytone,Target,-1,1
 Suffix onset,2070,13,0,10,207,Post-test,S06,Paroxytone,Distractor,-1,1
 Suffix onset,2070,14,10,0,207,Post-test,S09,Oxytone,Target,1,1
 Suffix onset,2070,15,0,10,207,Post-test,S01,Oxytone,Distractor,1,1
 Suffix onset,2070,16,10,0,207,Post-test,S10,Paroxytone,Target,-1,1
 Suffix onset,2070,17,0,10,207,Post-test,S12,Paroxytone,Distractor,-1,1
-Suffix onset,2070,18,0,0,207,Post-test,S05,Oxytone,Neither picture,1,1
+Suffix onset,2070,18,0,0,207,Post-test,S05,Oxytone,Neither word,1,1
 Suffix onset,2070,19,3,0,207,Post-test,S04,Paroxytone,Target,-1,1
 Suffix onset,2070,20,10,0,207,Post-test,S15,Oxytone,Target,1,1
 Suffix onset,2220,5,0,10,222,Post-test,S01,Paroxytone,Distractor,-1,1
@@ -68,7 +68,7 @@ Suffix onset,216,6,10,0,216,Pre-test,S14,Paroxytone,Target,-1,-1
 Suffix onset,216,7,0,10,216,Pre-test,S10,Paroxytone,Distractor,-1,-1
 Suffix onset,216,8,0,10,216,Pre-test,S08,Paroxytone,Distractor,-1,-1
 Suffix onset,216,9,0,10,216,Pre-test,S12,Paroxytone,Distractor,-1,-1
-Suffix onset,216,10,0,0,216,Pre-test,S07,Oxytone,Neither picture,1,-1
+Suffix onset,216,10,0,0,216,Pre-test,S07,Oxytone,Neither word,1,-1
 Suffix onset,216,11,10,0,216,Pre-test,S13,Oxytone,Target,1,-1
 Suffix onset,216,12,0,10,216,Pre-test,S03,Oxytone,Distractor,1,-1
 Suffix onset,216,13,0,10,216,Pre-test,S04,Paroxytone,Distractor,-1,-1
@@ -85,25 +85,25 @@ Suffix onset,229,7,0,10,229,Pre-test,S04,Paroxytone,Distractor,-1,-1
 Suffix onset,229,8,0,10,229,Pre-test,S13,Oxytone,Distractor,1,-1
 Suffix onset,229,9,10,0,229,Pre-test,S01,Oxytone,Target,1,-1
 Suffix onset,229,10,0,10,229,Pre-test,S09,Oxytone,Distractor,1,-1
-Suffix onset,229,11,0,0,229,Pre-test,S11,Oxytone,Neither picture,1,-1
+Suffix onset,229,11,0,0,229,Pre-test,S11,Oxytone,Neither word,1,-1
 Suffix onset,229,12,10,0,229,Pre-test,S10,Paroxytone,Target,-1,-1
-Suffix onset,229,13,0,0,229,Pre-test,S02,Paroxytone,Neither picture,-1,-1
+Suffix onset,229,13,0,0,229,Pre-test,S02,Paroxytone,Neither word,-1,-1
 Suffix onset,229,14,10,0,229,Pre-test,S15,Oxytone,Target,1,-1
 Suffix onset,229,15,10,0,229,Pre-test,S05,Oxytone,Target,1,-1
 Suffix onset,229,16,7,0,229,Pre-test,S14,Paroxytone,Target,-1,-1
 Suffix onset,229,17,10,0,229,Pre-test,S06,Paroxytone,Target,-1,-1
-Suffix onset,229,18,0,0,229,Pre-test,S07,Oxytone,Neither picture,1,-1
+Suffix onset,229,18,0,0,229,Pre-test,S07,Oxytone,Neither word,1,-1
 Suffix onset,229,19,10,0,229,Pre-test,S08,Paroxytone,Target,-1,-1
-Suffix onset,229,20,0,0,229,Pre-test,S12,Paroxytone,Neither picture,-1,-1
+Suffix onset,229,20,0,0,229,Pre-test,S12,Paroxytone,Neither word,-1,-1
 Suffix onset,2160,6,0,10,216,Post-test,S13,Paroxytone,Distractor,-1,1
 Suffix onset,2160,7,0,10,216,Post-test,S06,Oxytone,Distractor,1,1
 Suffix onset,2160,8,10,0,216,Post-test,S04,Oxytone,Target,1,1
 Suffix onset,2160,9,0,10,216,Post-test,S16,Oxytone,Distractor,1,1
-Suffix onset,2160,10,0,0,216,Post-test,S03,Paroxytone,Neither picture,-1,1
+Suffix onset,2160,10,0,0,216,Post-test,S03,Paroxytone,Neither word,-1,1
 Suffix onset,2160,11,10,0,216,Post-test,S14,Oxytone,Target,1,1
-Suffix onset,2160,12,0,0,216,Post-test,S01,Paroxytone,Neither picture,-1,1
+Suffix onset,2160,12,0,0,216,Post-test,S01,Paroxytone,Neither word,-1,1
 Suffix onset,2160,13,0,10,216,Post-test,S09,Paroxytone,Distractor,-1,1
-Suffix onset,2160,14,0,0,216,Post-test,S10,Oxytone,Neither picture,1,1
+Suffix onset,2160,14,0,0,216,Post-test,S10,Oxytone,Neither word,1,1
 Suffix onset,2160,15,0,10,216,Post-test,S05,Paroxytone,Distractor,-1,1
 Suffix onset,2160,16,10,0,216,Post-test,S12,Oxytone,Target,1,1
 Suffix onset,2160,17,7,0,216,Post-test,S02,Oxytone,Target,1,1
@@ -111,39 +111,39 @@ Suffix onset,2160,18,0,10,216,Post-test,S11,Paroxytone,Distractor,-1,1
 Suffix onset,2160,19,0,10,216,Post-test,S15,Paroxytone,Distractor,-1,1
 Suffix onset,2160,20,10,0,216,Post-test,S07,Paroxytone,Target,-1,1
 Suffix onset,2160,21,10,0,216,Post-test,S08,Oxytone,Target,1,1
-Suffix onset,211,5,0,0,211,Pre-test,S03,Paroxytone,Neither picture,-1,-1
+Suffix onset,211,5,0,0,211,Pre-test,S03,Paroxytone,Neither word,-1,-1
 Suffix onset,211,6,0,10,211,Pre-test,S13,Paroxytone,Distractor,-1,-1
 Suffix onset,211,7,10,0,211,Pre-test,S01,Paroxytone,Target,-1,-1
-Suffix onset,211,8,0,0,211,Pre-test,S14,Oxytone,Neither picture,1,-1
+Suffix onset,211,8,0,0,211,Pre-test,S14,Oxytone,Neither word,1,-1
 Suffix onset,211,9,10,0,211,Pre-test,S06,Oxytone,Target,1,-1
 Suffix onset,211,10,10,0,211,Pre-test,S05,Paroxytone,Target,-1,-1
 Suffix onset,211,11,10,0,211,Pre-test,S09,Paroxytone,Target,-1,-1
 Suffix onset,211,12,10,0,211,Pre-test,S07,Paroxytone,Target,-1,-1
 Suffix onset,211,13,0,10,211,Pre-test,S16,Oxytone,Distractor,1,-1
-Suffix onset,211,14,0,0,211,Pre-test,S02,Oxytone,Neither picture,1,-1
+Suffix onset,211,14,0,0,211,Pre-test,S02,Oxytone,Neither word,1,-1
 Suffix onset,211,15,10,0,211,Pre-test,S11,Paroxytone,Target,-1,-1
 Suffix onset,211,16,0,10,211,Pre-test,S12,Oxytone,Distractor,1,-1
 Suffix onset,211,17,10,0,211,Pre-test,S08,Oxytone,Target,1,-1
-Suffix onset,211,18,0,0,211,Pre-test,S10,Oxytone,Neither picture,1,-1
-Suffix onset,211,19,0,0,211,Pre-test,S04,Oxytone,Neither picture,1,-1
+Suffix onset,211,18,0,0,211,Pre-test,S10,Oxytone,Neither word,1,-1
+Suffix onset,211,19,0,0,211,Pre-test,S04,Oxytone,Neither word,1,-1
 Suffix onset,211,20,0,10,211,Pre-test,S15,Paroxytone,Distractor,-1,-1
 Suffix onset,227,5,10,0,227,Pre-test,S05,Oxytone,Target,1,-1
 Suffix onset,227,6,10,0,227,Pre-test,S14,Paroxytone,Target,-1,-1
-Suffix onset,227,7,0,0,227,Pre-test,S03,Oxytone,Neither picture,1,-1
-Suffix onset,227,8,0,0,227,Pre-test,S13,Oxytone,Neither picture,1,-1
-Suffix onset,227,9,0,0,227,Pre-test,S07,Oxytone,Neither picture,1,-1
-Suffix onset,227,10,0,0,227,Pre-test,S15,Oxytone,Neither picture,1,-1
+Suffix onset,227,7,0,0,227,Pre-test,S03,Oxytone,Neither word,1,-1
+Suffix onset,227,8,0,0,227,Pre-test,S13,Oxytone,Neither word,1,-1
+Suffix onset,227,9,0,0,227,Pre-test,S07,Oxytone,Neither word,1,-1
+Suffix onset,227,10,0,0,227,Pre-test,S15,Oxytone,Neither word,1,-1
 Suffix onset,227,11,0,10,227,Pre-test,S12,Paroxytone,Distractor,-1,-1
-Suffix onset,227,12,0,0,227,Pre-test,S06,Paroxytone,Neither picture,-1,-1
+Suffix onset,227,12,0,0,227,Pre-test,S06,Paroxytone,Neither word,-1,-1
 Suffix onset,227,13,0,10,227,Pre-test,S04,Paroxytone,Distractor,-1,-1
-Suffix onset,227,14,0,0,227,Pre-test,S10,Paroxytone,Neither picture,-1,-1
+Suffix onset,227,14,0,0,227,Pre-test,S10,Paroxytone,Neither word,-1,-1
 Suffix onset,227,15,10,0,227,Pre-test,S11,Oxytone,Target,1,-1
-Suffix onset,227,16,0,0,227,Pre-test,S16,Paroxytone,Neither picture,-1,-1
+Suffix onset,227,16,0,0,227,Pre-test,S16,Paroxytone,Neither word,-1,-1
 Suffix onset,227,17,0,10,227,Pre-test,S01,Oxytone,Distractor,1,-1
 Suffix onset,227,18,0,10,227,Pre-test,S08,Paroxytone,Distractor,-1,-1
 Suffix onset,227,19,10,0,227,Pre-test,S09,Oxytone,Target,1,-1
-Suffix onset,227,20,0,0,227,Pre-test,S02,Paroxytone,Neither picture,-1,-1
-Suffix onset,218,5,0,0,218,Pre-test,S08,Paroxytone,Neither picture,-1,-1
+Suffix onset,227,20,0,0,227,Pre-test,S02,Paroxytone,Neither word,-1,-1
+Suffix onset,218,5,0,0,218,Pre-test,S08,Paroxytone,Neither word,-1,-1
 Suffix onset,218,6,0,10,218,Pre-test,S11,Oxytone,Distractor,1,-1
 Suffix onset,218,7,0,10,218,Pre-test,S01,Oxytone,Distractor,1,-1
 Suffix onset,218,8,10,0,218,Pre-test,S09,Oxytone,Target,1,-1
@@ -159,32 +159,32 @@ Suffix onset,218,17,9,0,218,Pre-test,S07,Oxytone,Target,1,-1
 Suffix onset,218,18,10,0,218,Pre-test,S05,Oxytone,Target,1,-1
 Suffix onset,218,19,0,10,218,Pre-test,S06,Paroxytone,Distractor,-1,-1
 Suffix onset,218,20,10,0,218,Pre-test,S16,Paroxytone,Target,-1,-1
-Suffix onset,220,5,0,0,220,Pre-test,S03,Oxytone,Neither picture,1,-1
+Suffix onset,220,5,0,0,220,Pre-test,S03,Oxytone,Neither word,1,-1
 Suffix onset,220,6,0,10,220,Pre-test,S07,Oxytone,Distractor,1,-1
-Suffix onset,220,7,0,0,220,Pre-test,S08,Paroxytone,Neither picture,-1,-1
+Suffix onset,220,7,0,0,220,Pre-test,S08,Paroxytone,Neither word,-1,-1
 Suffix onset,220,8,10,0,220,Pre-test,S10,Paroxytone,Target,-1,-1
 Suffix onset,220,9,10,0,220,Pre-test,S01,Oxytone,Target,1,-1
 Suffix onset,220,10,0,10,220,Pre-test,S16,Paroxytone,Distractor,-1,-1
 Suffix onset,220,11,0,10,220,Pre-test,S05,Oxytone,Distractor,1,-1
-Suffix onset,220,12,0,0,220,Pre-test,S15,Oxytone,Neither picture,1,-1
+Suffix onset,220,12,0,0,220,Pre-test,S15,Oxytone,Neither word,1,-1
 Suffix onset,220,13,0,10,220,Pre-test,S12,Paroxytone,Distractor,-1,-1
 Suffix onset,220,14,0,8,220,Pre-test,S02,Paroxytone,Distractor,-1,-1
 Suffix onset,220,15,0,10,220,Pre-test,S09,Oxytone,Distractor,1,-1
 Suffix onset,220,16,10,0,220,Pre-test,S14,Paroxytone,Target,-1,-1
-Suffix onset,220,17,0,0,220,Pre-test,S04,Paroxytone,Neither picture,-1,-1
+Suffix onset,220,17,0,0,220,Pre-test,S04,Paroxytone,Neither word,-1,-1
 Suffix onset,220,18,0,10,220,Pre-test,S11,Oxytone,Distractor,1,-1
-Suffix onset,220,19,0,0,220,Pre-test,S13,Oxytone,Neither picture,1,-1
-Suffix onset,220,20,0,0,220,Pre-test,S06,Paroxytone,Neither picture,-1,-1
-Suffix onset,221,5,0,0,221,Pre-test,S15,Paroxytone,Neither picture,-1,-1
+Suffix onset,220,19,0,0,220,Pre-test,S13,Oxytone,Neither word,1,-1
+Suffix onset,220,20,0,0,220,Pre-test,S06,Paroxytone,Neither word,-1,-1
+Suffix onset,221,5,0,0,221,Pre-test,S15,Paroxytone,Neither word,-1,-1
 Suffix onset,221,6,10,0,221,Pre-test,S07,Paroxytone,Target,-1,-1
 Suffix onset,221,7,10,0,221,Pre-test,S01,Paroxytone,Target,-1,-1
-Suffix onset,221,8,0,0,221,Pre-test,S13,Paroxytone,Neither picture,-1,-1
-Suffix onset,221,9,0,0,221,Pre-test,S04,Oxytone,Neither picture,1,-1
+Suffix onset,221,8,0,0,221,Pre-test,S13,Paroxytone,Neither word,-1,-1
+Suffix onset,221,9,0,0,221,Pre-test,S04,Oxytone,Neither word,1,-1
 Suffix onset,221,10,10,0,221,Pre-test,S09,Paroxytone,Target,-1,-1
-Suffix onset,221,11,0,0,221,Pre-test,S03,Paroxytone,Neither picture,-1,-1
+Suffix onset,221,11,0,0,221,Pre-test,S03,Paroxytone,Neither word,-1,-1
 Suffix onset,221,13,10,0,221,Pre-test,S06,Oxytone,Target,1,-1
 Suffix onset,221,14,10,0,221,Pre-test,S02,Oxytone,Target,1,-1
-Suffix onset,221,15,0,0,221,Pre-test,S14,Oxytone,Neither picture,1,-1
+Suffix onset,221,15,0,0,221,Pre-test,S14,Oxytone,Neither word,1,-1
 Suffix onset,221,16,10,0,221,Pre-test,S11,Paroxytone,Target,-1,-1
 Suffix onset,221,18,0,10,221,Pre-test,S16,Oxytone,Distractor,1,-1
 Suffix onset,221,19,10,0,221,Pre-test,S10,Oxytone,Target,1,-1
@@ -192,7 +192,7 @@ Suffix onset,221,20,0,10,221,Pre-test,S05,Paroxytone,Distractor,-1,-1
 Suffix onset,226,5,10,0,226,Pre-test,S12,Oxytone,Target,1,-1
 Suffix onset,226,6,0,10,226,Pre-test,S04,Oxytone,Distractor,1,-1
 Suffix onset,226,7,10,0,226,Pre-test,S01,Paroxytone,Target,-1,-1
-Suffix onset,226,8,0,0,226,Pre-test,S02,Oxytone,Neither picture,1,-1
+Suffix onset,226,8,0,0,226,Pre-test,S02,Oxytone,Neither word,1,-1
 Suffix onset,226,9,0,10,226,Pre-test,S09,Paroxytone,Distractor,-1,-1
 Suffix onset,226,10,10,0,226,Pre-test,S14,Oxytone,Target,1,-1
 Suffix onset,226,11,10,0,226,Pre-test,S10,Oxytone,Target,1,-1
@@ -201,30 +201,30 @@ Suffix onset,226,13,0,10,226,Pre-test,S08,Oxytone,Distractor,1,-1
 Suffix onset,226,14,10,0,226,Pre-test,S03,Paroxytone,Target,-1,-1
 Suffix onset,226,15,10,0,226,Pre-test,S05,Paroxytone,Target,-1,-1
 Suffix onset,226,16,10,0,226,Pre-test,S16,Oxytone,Target,1,-1
-Suffix onset,226,17,0,0,226,Pre-test,S13,Paroxytone,Neither picture,-1,-1
+Suffix onset,226,17,0,0,226,Pre-test,S13,Paroxytone,Neither word,-1,-1
 Suffix onset,226,18,10,0,226,Pre-test,S11,Paroxytone,Target,-1,-1
 Suffix onset,226,19,0,10,226,Pre-test,S06,Oxytone,Distractor,1,-1
 Suffix onset,226,20,10,0,226,Pre-test,S15,Paroxytone,Target,-1,-1
 Suffix onset,219,5,10,0,219,Pre-test,S10,Oxytone,Target,1,-1
 Suffix onset,219,6,0,10,219,Pre-test,S08,Oxytone,Distractor,1,-1
 Suffix onset,219,7,10,0,219,Pre-test,S07,Paroxytone,Target,-1,-1
-Suffix onset,219,8,0,0,219,Pre-test,S04,Oxytone,Neither picture,1,-1
+Suffix onset,219,8,0,0,219,Pre-test,S04,Oxytone,Neither word,1,-1
 Suffix onset,219,9,0,10,219,Pre-test,S11,Paroxytone,Distractor,-1,-1
 Suffix onset,219,10,0,10,219,Pre-test,S14,Oxytone,Distractor,1,-1
 Suffix onset,219,11,10,0,219,Pre-test,S12,Oxytone,Target,1,-1
-Suffix onset,219,12,0,0,219,Pre-test,S03,Paroxytone,Neither picture,-1,-1
+Suffix onset,219,12,0,0,219,Pre-test,S03,Paroxytone,Neither word,-1,-1
 Suffix onset,219,13,0,10,219,Pre-test,S01,Paroxytone,Distractor,-1,-1
 Suffix onset,219,14,0,10,219,Pre-test,S05,Paroxytone,Distractor,-1,-1
 Suffix onset,219,15,0,10,219,Pre-test,S09,Paroxytone,Distractor,-1,-1
 Suffix onset,219,16,0,10,219,Pre-test,S15,Paroxytone,Distractor,-1,-1
-Suffix onset,219,17,0,0,219,Pre-test,S16,Oxytone,Neither picture,1,-1
+Suffix onset,219,17,0,0,219,Pre-test,S16,Oxytone,Neither word,1,-1
 Suffix onset,219,18,0,10,219,Pre-test,S13,Paroxytone,Distractor,-1,-1
 Suffix onset,219,19,10,0,219,Pre-test,S06,Oxytone,Target,1,-1
 Suffix onset,219,20,10,0,219,Pre-test,S02,Oxytone,Target,1,-1
 Suffix onset,210,5,10,0,210,Pre-test,S02,Paroxytone,Target,-1,-1
 Suffix onset,210,6,0,9,210,Pre-test,S10,Paroxytone,Distractor,-1,-1
 Suffix onset,210,7,0,10,210,Pre-test,S09,Oxytone,Distractor,1,-1
-Suffix onset,210,8,0,0,210,Pre-test,S07,Oxytone,Neither picture,1,-1
+Suffix onset,210,8,0,0,210,Pre-test,S07,Oxytone,Neither word,1,-1
 Suffix onset,210,9,0,10,210,Pre-test,S06,Paroxytone,Distractor,-1,-1
 Suffix onset,210,10,0,10,210,Pre-test,S14,Paroxytone,Distractor,-1,-1
 Suffix onset,210,11,10,0,210,Pre-test,S04,Paroxytone,Target,-1,-1
@@ -236,7 +236,7 @@ Suffix onset,210,16,10,0,210,Pre-test,S11,Oxytone,Target,1,-1
 Suffix onset,210,17,10,0,210,Pre-test,S01,Oxytone,Target,1,-1
 Suffix onset,210,18,10,0,210,Pre-test,S08,Paroxytone,Target,-1,-1
 Suffix onset,210,19,10,0,210,Pre-test,S12,Paroxytone,Target,-1,-1
-Suffix onset,210,20,0,0,210,Pre-test,S03,Oxytone,Neither picture,1,-1
+Suffix onset,210,20,0,0,210,Pre-test,S03,Oxytone,Neither word,1,-1
 Suffix onset,217,5,10,0,217,Pre-test,S04,Oxytone,Target,1,-1
 Suffix onset,217,6,10,0,217,Pre-test,S14,Oxytone,Target,1,-1
 Suffix onset,217,7,10,0,217,Pre-test,S11,Paroxytone,Target,-1,-1
@@ -244,7 +244,7 @@ Suffix onset,217,8,0,10,217,Pre-test,S01,Paroxytone,Distractor,-1,-1
 Suffix onset,217,9,0,10,217,Pre-test,S16,Oxytone,Distractor,1,-1
 Suffix onset,217,10,10,0,217,Pre-test,S03,Paroxytone,Target,-1,-1
 Suffix onset,217,11,10,0,217,Pre-test,S10,Oxytone,Target,1,-1
-Suffix onset,217,12,0,0,217,Pre-test,S05,Paroxytone,Neither picture,-1,-1
+Suffix onset,217,12,0,0,217,Pre-test,S05,Paroxytone,Neither word,-1,-1
 Suffix onset,217,13,0,10,217,Pre-test,S07,Paroxytone,Distractor,-1,-1
 Suffix onset,217,14,10,0,217,Pre-test,S08,Oxytone,Target,1,-1
 Suffix onset,217,15,0,10,217,Pre-test,S02,Oxytone,Distractor,1,-1
@@ -265,7 +265,7 @@ Suffix onset,228,13,0,10,228,Pre-test,S03,Paroxytone,Distractor,-1,-1
 Suffix onset,228,14,10,0,228,Pre-test,S01,Paroxytone,Target,-1,-1
 Suffix onset,228,15,10,0,228,Pre-test,S16,Oxytone,Target,1,-1
 Suffix onset,228,16,10,0,228,Pre-test,S09,Paroxytone,Target,-1,-1
-Suffix onset,228,17,0,0,228,Pre-test,S14,Oxytone,Neither picture,1,-1
+Suffix onset,228,17,0,0,228,Pre-test,S14,Oxytone,Neither word,1,-1
 Suffix onset,228,18,0,10,228,Pre-test,S05,Paroxytone,Distractor,-1,-1
 Suffix onset,228,19,10,0,228,Pre-test,S04,Oxytone,Target,1,-1
 Suffix onset,228,20,0,10,228,Pre-test,S15,Paroxytone,Distractor,-1,-1
@@ -274,26 +274,26 @@ Suffix onset,2110,7,0,10,211,Post-test,S10,Paroxytone,Distractor,-1,1
 Suffix onset,2110,8,0,10,211,Post-test,S01,Oxytone,Distractor,1,1
 Suffix onset,2110,9,10,0,211,Post-test,S15,Oxytone,Target,1,1
 Suffix onset,2110,10,0,10,211,Post-test,S14,Paroxytone,Distractor,-1,1
-Suffix onset,2110,11,0,0,211,Post-test,S03,Oxytone,Neither picture,1,1
+Suffix onset,2110,11,0,0,211,Post-test,S03,Oxytone,Neither word,1,1
 Suffix onset,2110,12,0,10,211,Post-test,S05,Oxytone,Distractor,1,1
-Suffix onset,2110,13,0,0,211,Post-test,S13,Oxytone,Neither picture,1,1
-Suffix onset,2110,14,0,0,211,Post-test,S08,Paroxytone,Neither picture,-1,1
-Suffix onset,2110,15,0,0,211,Post-test,S16,Paroxytone,Neither picture,-1,1
+Suffix onset,2110,13,0,0,211,Post-test,S13,Oxytone,Neither word,1,1
+Suffix onset,2110,14,0,0,211,Post-test,S08,Paroxytone,Neither word,-1,1
+Suffix onset,2110,15,0,0,211,Post-test,S16,Paroxytone,Neither word,-1,1
 Suffix onset,2110,16,0,10,211,Post-test,S11,Oxytone,Distractor,1,1
-Suffix onset,2110,17,0,0,211,Post-test,S12,Paroxytone,Neither picture,-1,1
+Suffix onset,2110,17,0,0,211,Post-test,S12,Paroxytone,Neither word,-1,1
 Suffix onset,2110,19,10,0,211,Post-test,S04,Paroxytone,Target,-1,1
 Suffix onset,2110,20,0,10,211,Post-test,S02,Paroxytone,Distractor,-1,1
 Suffix onset,204,5,0,10,204,Pre-test,S02,Paroxytone,Distractor,-1,-1
 Suffix onset,204,6,10,0,204,Pre-test,S11,Oxytone,Target,1,-1
-Suffix onset,204,7,0,0,204,Pre-test,S08,Paroxytone,Neither picture,-1,-1
+Suffix onset,204,7,0,0,204,Pre-test,S08,Paroxytone,Neither word,-1,-1
 Suffix onset,204,8,10,0,204,Pre-test,S13,Oxytone,Target,1,-1
-Suffix onset,204,9,0,0,204,Pre-test,S06,Paroxytone,Neither picture,-1,-1
+Suffix onset,204,9,0,0,204,Pre-test,S06,Paroxytone,Neither word,-1,-1
 Suffix onset,204,10,0,10,204,Pre-test,S05,Oxytone,Distractor,1,-1
 Suffix onset,204,11,10,0,204,Pre-test,S12,Paroxytone,Target,-1,-1
 Suffix onset,204,12,10,0,204,Pre-test,S16,Paroxytone,Target,-1,-1
 Suffix onset,204,13,10,0,204,Pre-test,S09,Oxytone,Target,1,-1
-Suffix onset,204,14,0,0,204,Pre-test,S03,Oxytone,Neither picture,1,-1
-Suffix onset,204,15,0,0,204,Pre-test,S10,Paroxytone,Neither picture,-1,-1
+Suffix onset,204,14,0,0,204,Pre-test,S03,Oxytone,Neither word,1,-1
+Suffix onset,204,15,0,0,204,Pre-test,S10,Paroxytone,Neither word,-1,-1
 Suffix onset,204,16,10,0,204,Pre-test,S15,Oxytone,Target,1,-1
 Suffix onset,204,17,0,10,204,Pre-test,S14,Paroxytone,Distractor,-1,-1
 Suffix onset,204,18,0,10,204,Pre-test,S01,Oxytone,Distractor,1,-1
@@ -304,9 +304,9 @@ Suffix onset,203,7,0,10,203,Pre-test,S11,Paroxytone,Distractor,-1,-1
 Suffix onset,203,8,10,0,203,Pre-test,S09,Paroxytone,Target,-1,-1
 Suffix onset,203,9,0,10,203,Pre-test,S02,Oxytone,Distractor,1,-1
 Suffix onset,203,10,10,0,203,Pre-test,S08,Oxytone,Target,1,-1
-Suffix onset,203,11,0,0,203,Pre-test,S06,Oxytone,Neither picture,1,-1
+Suffix onset,203,11,0,0,203,Pre-test,S06,Oxytone,Neither word,1,-1
 Suffix onset,203,12,0,10,203,Pre-test,S13,Paroxytone,Distractor,-1,-1
-Suffix onset,203,13,0,0,203,Pre-test,S12,Oxytone,Neither picture,1,-1
+Suffix onset,203,13,0,0,203,Pre-test,S12,Oxytone,Neither word,1,-1
 Suffix onset,203,14,0,10,203,Pre-test,S14,Oxytone,Distractor,1,-1
 Suffix onset,203,15,10,0,203,Pre-test,S01,Paroxytone,Target,-1,-1
 Suffix onset,203,16,10,0,203,Pre-test,S15,Paroxytone,Target,-1,-1
@@ -322,7 +322,7 @@ Suffix onset,2120,9,0,10,212,Post-test,S03,Paroxytone,Distractor,-1,1
 Suffix onset,2120,10,0,10,212,Post-test,S10,Oxytone,Distractor,1,1
 Suffix onset,2120,11,0,1,212,Post-test,S01,Paroxytone,Distractor,-1,1
 Suffix onset,2120,12,10,0,212,Post-test,S06,Oxytone,Target,1,1
-Suffix onset,2120,13,0,0,212,Post-test,S09,Paroxytone,Neither picture,-1,1
+Suffix onset,2120,13,0,0,212,Post-test,S09,Paroxytone,Neither word,-1,1
 Suffix onset,2120,14,0,10,212,Post-test,S04,Oxytone,Distractor,1,1
 Suffix onset,2120,15,0,10,212,Post-test,S16,Oxytone,Distractor,1,1
 Suffix onset,2120,16,0,10,212,Post-test,S07,Paroxytone,Distractor,-1,1
@@ -344,7 +344,7 @@ Suffix onset,202,15,10,0,202,Pre-test,S13,Oxytone,Target,1,-1
 Suffix onset,202,16,10,0,202,Pre-test,S10,Paroxytone,Target,-1,-1
 Suffix onset,202,17,0,10,202,Pre-test,S07,Oxytone,Distractor,1,-1
 Suffix onset,202,18,0,10,202,Pre-test,S08,Paroxytone,Distractor,-1,-1
-Suffix onset,202,19,0,0,202,Pre-test,S11,Oxytone,Neither picture,1,-1
+Suffix onset,202,19,0,0,202,Pre-test,S11,Oxytone,Neither word,1,-1
 Suffix onset,202,20,10,0,202,Pre-test,S05,Oxytone,Target,1,-1
 Suffix onset,205,5,0,10,205,Pre-test,S09,Paroxytone,Distractor,-1,-1
 Suffix onset,205,6,0,10,205,Pre-test,S05,Paroxytone,Distractor,-1,-1
@@ -362,15 +362,15 @@ Suffix onset,205,17,10,0,205,Pre-test,S02,Oxytone,Target,1,-1
 Suffix onset,205,18,5,0,205,Pre-test,S14,Oxytone,Target,1,-1
 Suffix onset,205,19,10,0,205,Pre-test,S11,Paroxytone,Target,-1,-1
 Suffix onset,205,20,0,10,205,Pre-test,S15,Paroxytone,Distractor,-1,-1
-Suffix onset,2030,5,0,0,203,Post-test,S10,Paroxytone,Neither picture,-1,1
+Suffix onset,2030,5,0,0,203,Post-test,S10,Paroxytone,Neither word,-1,1
 Suffix onset,2030,6,10,0,203,Post-test,S02,Paroxytone,Target,-1,1
 Suffix onset,2030,7,0,10,203,Post-test,S16,Paroxytone,Distractor,-1,1
 Suffix onset,2030,8,0,10,203,Post-test,S05,Oxytone,Distractor,1,1
 Suffix onset,2030,9,10,0,203,Post-test,S04,Paroxytone,Target,-1,1
 Suffix onset,2030,10,0,10,203,Post-test,S07,Oxytone,Distractor,1,1
-Suffix onset,2030,11,0,0,203,Post-test,S14,Paroxytone,Neither picture,-1,1
+Suffix onset,2030,11,0,0,203,Post-test,S14,Paroxytone,Neither word,-1,1
 Suffix onset,2030,12,10,0,203,Post-test,S13,Oxytone,Target,1,1
-Suffix onset,2030,13,0,0,203,Post-test,S15,Oxytone,Neither picture,1,1
+Suffix onset,2030,13,0,0,203,Post-test,S15,Oxytone,Neither word,1,1
 Suffix onset,2030,14,0,10,203,Post-test,S06,Paroxytone,Distractor,-1,1
 Suffix onset,2030,15,0,10,203,Post-test,S08,Paroxytone,Distractor,-1,1
 Suffix onset,2030,16,10,0,203,Post-test,S12,Paroxytone,Target,-1,1
@@ -379,7 +379,7 @@ Suffix onset,2030,18,0,10,203,Post-test,S09,Oxytone,Distractor,1,1
 Suffix onset,2030,19,10,0,203,Post-test,S01,Oxytone,Target,1,1
 Suffix onset,2030,20,0,10,203,Post-test,S11,Oxytone,Distractor,1,1
 Suffix onset,2260,5,10,0,226,Post-test,S07,Oxytone,Target,1,1
-Suffix onset,2260,6,0,0,226,Post-test,S06,Paroxytone,Neither picture,-1,1
+Suffix onset,2260,6,0,0,226,Post-test,S06,Paroxytone,Neither word,-1,1
 Suffix onset,2260,7,10,0,226,Post-test,S11,Oxytone,Target,1,1
 Suffix onset,2260,8,0,10,226,Post-test,S16,Paroxytone,Distractor,-1,1
 Suffix onset,2260,9,10,0,226,Post-test,S15,Oxytone,Target,1,1
@@ -390,7 +390,7 @@ Suffix onset,2260,13,0,10,226,Post-test,S10,Paroxytone,Distractor,-1,1
 Suffix onset,2260,14,0,10,226,Post-test,S01,Oxytone,Distractor,1,1
 Suffix onset,2260,15,0,10,226,Post-test,S14,Paroxytone,Distractor,-1,1
 Suffix onset,2260,16,0,10,226,Post-test,S08,Paroxytone,Distractor,-1,1
-Suffix onset,2260,17,0,0,226,Post-test,S09,Oxytone,Neither picture,1,1
+Suffix onset,2260,17,0,0,226,Post-test,S09,Oxytone,Neither word,1,1
 Suffix onset,2260,18,0,10,226,Post-test,S13,Oxytone,Distractor,1,1
 Suffix onset,2260,19,10,0,226,Post-test,S12,Paroxytone,Target,-1,1
 Suffix onset,2260,20,10,0,226,Post-test,S04,Paroxytone,Target,-1,1
@@ -401,7 +401,7 @@ Suffix onset,2250,8,10,0,225,Post-test,S09,Paroxytone,Target,-1,1
 Suffix onset,2250,9,10,0,225,Post-test,S15,Paroxytone,Target,-1,1
 Suffix onset,2250,10,0,10,225,Post-test,S14,Oxytone,Distractor,1,1
 Suffix onset,2250,11,0,10,225,Post-test,S12,Oxytone,Distractor,1,1
-Suffix onset,2250,12,0,0,225,Post-test,S03,Paroxytone,Neither picture,-1,1
+Suffix onset,2250,12,0,0,225,Post-test,S03,Paroxytone,Neither word,-1,1
 Suffix onset,2250,13,10,0,225,Post-test,S05,Paroxytone,Target,-1,1
 Suffix onset,2250,14,0,10,225,Post-test,S08,Oxytone,Distractor,1,1
 Suffix onset,2250,15,10,0,225,Post-test,S16,Oxytone,Target,1,1
@@ -436,7 +436,7 @@ Suffix onset,2020,11,0,10,202,Post-test,S01,Paroxytone,Distractor,-1,1
 Suffix onset,2020,12,0,10,202,Post-test,S10,Oxytone,Distractor,1,1
 Suffix onset,2020,13,10,0,202,Post-test,S08,Oxytone,Target,1,1
 Suffix onset,2020,14,0,10,202,Post-test,S03,Paroxytone,Distractor,-1,1
-Suffix onset,2020,15,0,0,202,Post-test,S12,Oxytone,Neither picture,1,1
+Suffix onset,2020,15,0,0,202,Post-test,S12,Oxytone,Neither word,1,1
 Suffix onset,2020,16,0,10,202,Post-test,S06,Oxytone,Distractor,1,1
 Suffix onset,2020,17,10,0,202,Post-test,S07,Paroxytone,Target,-1,1
 Suffix onset,2020,18,0,10,202,Post-test,S09,Paroxytone,Distractor,-1,1
@@ -451,12 +451,12 @@ Suffix onset,212,10,10,0,212,Pre-test,S09,Oxytone,Target,1,-1
 Suffix onset,212,11,10,0,212,Pre-test,S06,Paroxytone,Target,-1,-1
 Suffix onset,212,12,0,10,212,Pre-test,S12,Paroxytone,Distractor,-1,-1
 Suffix onset,212,13,10,0,212,Pre-test,S10,Paroxytone,Target,-1,-1
-Suffix onset,212,14,0,0,212,Pre-test,S04,Paroxytone,Neither picture,-1,-1
-Suffix onset,212,15,0,0,212,Pre-test,S14,Paroxytone,Neither picture,-1,-1
-Suffix onset,212,16,0,0,212,Pre-test,S02,Paroxytone,Neither picture,-1,-1
+Suffix onset,212,14,0,0,212,Pre-test,S04,Paroxytone,Neither word,-1,-1
+Suffix onset,212,15,0,0,212,Pre-test,S14,Paroxytone,Neither word,-1,-1
+Suffix onset,212,16,0,0,212,Pre-test,S02,Paroxytone,Neither word,-1,-1
 Suffix onset,212,17,10,0,212,Pre-test,S01,Oxytone,Target,1,-1
 Suffix onset,212,18,10,0,212,Pre-test,S13,Oxytone,Target,1,-1
-Suffix onset,212,19,0,0,212,Pre-test,S08,Paroxytone,Neither picture,-1,-1
+Suffix onset,212,19,0,0,212,Pre-test,S08,Paroxytone,Neither word,-1,-1
 Suffix onset,212,20,0,7,212,Pre-test,S03,Oxytone,Distractor,1,-1
 Suffix onset,2190,5,10,0,219,Post-test,S15,Oxytone,Target,1,1
 Suffix onset,2190,6,10,0,219,Post-test,S14,Paroxytone,Target,-1,1
@@ -466,23 +466,23 @@ Suffix onset,2190,9,10,0,219,Post-test,S11,Oxytone,Target,1,1
 Suffix onset,2190,10,9,0,219,Post-test,S06,Paroxytone,Target,-1,1
 Suffix onset,2190,12,10,0,219,Post-test,S02,Paroxytone,Target,-1,1
 Suffix onset,2190,13,4,0,219,Post-test,S08,Paroxytone,Target,-1,1
-Suffix onset,2190,14,0,0,219,Post-test,S13,Oxytone,Neither picture,1,1
+Suffix onset,2190,14,0,0,219,Post-test,S13,Oxytone,Neither word,1,1
 Suffix onset,2190,15,0,10,219,Post-test,S04,Paroxytone,Distractor,-1,1
 Suffix onset,2190,16,0,10,219,Post-test,S12,Paroxytone,Distractor,-1,1
 Suffix onset,2190,17,10,0,219,Post-test,S16,Paroxytone,Target,-1,1
-Suffix onset,2190,18,0,0,219,Post-test,S01,Oxytone,Neither picture,1,1
+Suffix onset,2190,18,0,0,219,Post-test,S01,Oxytone,Neither word,1,1
 Suffix onset,2190,19,0,10,219,Post-test,S10,Paroxytone,Distractor,-1,1
 Suffix onset,2190,20,10,0,219,Post-test,S03,Oxytone,Target,1,1
 Suffix onset,215,5,10,0,215,Pre-test,S07,Paroxytone,Target,-1,-1
 Suffix onset,215,6,0,10,215,Pre-test,S04,Oxytone,Distractor,1,-1
-Suffix onset,215,7,0,0,215,Pre-test,S05,Paroxytone,Neither picture,-1,-1
+Suffix onset,215,7,0,0,215,Pre-test,S05,Paroxytone,Neither word,-1,-1
 Suffix onset,215,8,0,10,215,Pre-test,S10,Oxytone,Distractor,1,-1
 Suffix onset,215,9,0,10,215,Pre-test,S06,Oxytone,Distractor,1,-1
 Suffix onset,215,10,10,0,215,Pre-test,S01,Paroxytone,Target,-1,-1
 Suffix onset,215,11,0,10,215,Pre-test,S11,Paroxytone,Distractor,-1,-1
 Suffix onset,215,12,0,10,215,Pre-test,S15,Paroxytone,Distractor,-1,-1
 Suffix onset,215,13,0,10,215,Pre-test,S03,Paroxytone,Distractor,-1,-1
-Suffix onset,215,14,0,0,215,Pre-test,S12,Oxytone,Neither picture,1,-1
+Suffix onset,215,14,0,0,215,Pre-test,S12,Oxytone,Neither word,1,-1
 Suffix onset,215,15,0,10,215,Pre-test,S13,Paroxytone,Distractor,-1,-1
 Suffix onset,215,16,0,10,215,Pre-test,S14,Oxytone,Distractor,1,-1
 Suffix onset,215,17,0,10,215,Pre-test,S16,Oxytone,Distractor,1,-1
@@ -492,22 +492,22 @@ Suffix onset,215,20,10,0,215,Pre-test,S02,Oxytone,Target,1,-1
 Suffix onset,223,5,10,0,223,Pre-test,S04,Oxytone,Target,1,-1
 Suffix onset,223,6,10,0,223,Pre-test,S12,Oxytone,Target,1,-1
 Suffix onset,223,7,10,0,223,Pre-test,S03,Paroxytone,Target,-1,-1
-Suffix onset,223,8,0,0,223,Pre-test,S15,Paroxytone,Neither picture,-1,-1
-Suffix onset,223,9,0,0,223,Pre-test,S08,Oxytone,Neither picture,1,-1
+Suffix onset,223,8,0,0,223,Pre-test,S15,Paroxytone,Neither word,-1,-1
+Suffix onset,223,9,0,0,223,Pre-test,S08,Oxytone,Neither word,1,-1
 Suffix onset,223,10,0,10,223,Pre-test,S09,Paroxytone,Distractor,-1,-1
 Suffix onset,223,11,0,10,223,Pre-test,S01,Paroxytone,Distractor,-1,-1
 Suffix onset,223,12,0,10,223,Pre-test,S10,Oxytone,Distractor,1,-1
 Suffix onset,223,13,0,10,223,Pre-test,S13,Paroxytone,Distractor,-1,-1
 Suffix onset,223,14,0,10,223,Pre-test,S06,Oxytone,Distractor,1,-1
 Suffix onset,223,15,0,8,223,Pre-test,S14,Oxytone,Distractor,1,-1
-Suffix onset,223,16,0,0,223,Pre-test,S11,Paroxytone,Neither picture,-1,-1
+Suffix onset,223,16,0,0,223,Pre-test,S11,Paroxytone,Neither word,-1,-1
 Suffix onset,223,17,10,0,223,Pre-test,S16,Oxytone,Target,1,-1
 Suffix onset,223,18,0,10,223,Pre-test,S05,Paroxytone,Distractor,-1,-1
 Suffix onset,223,19,10,0,223,Pre-test,S02,Oxytone,Target,1,-1
 Suffix onset,223,20,0,10,223,Pre-test,S07,Paroxytone,Distractor,-1,-1
 Suffix onset,224,5,0,10,224,Pre-test,S08,Oxytone,Distractor,1,-1
-Suffix onset,224,6,0,0,224,Pre-test,S14,Oxytone,Neither picture,1,-1
-Suffix onset,224,7,0,0,224,Pre-test,S09,Paroxytone,Neither picture,-1,-1
+Suffix onset,224,6,0,0,224,Pre-test,S14,Oxytone,Neither word,1,-1
+Suffix onset,224,7,0,0,224,Pre-test,S09,Paroxytone,Neither word,-1,-1
 Suffix onset,224,8,0,10,224,Pre-test,S07,Paroxytone,Distractor,-1,-1
 Suffix onset,224,9,0,10,224,Pre-test,S16,Oxytone,Distractor,1,-1
 Suffix onset,224,10,10,0,224,Pre-test,S05,Paroxytone,Target,-1,-1
@@ -517,7 +517,7 @@ Suffix onset,224,13,0,10,224,Pre-test,S04,Oxytone,Distractor,1,-1
 Suffix onset,224,14,0,10,224,Pre-test,S15,Paroxytone,Distractor,-1,-1
 Suffix onset,224,15,0,10,224,Pre-test,S10,Oxytone,Distractor,1,-1
 Suffix onset,224,16,10,0,224,Pre-test,S02,Oxytone,Target,1,-1
-Suffix onset,224,17,0,0,224,Pre-test,S12,Oxytone,Neither picture,1,-1
+Suffix onset,224,17,0,0,224,Pre-test,S12,Oxytone,Neither word,1,-1
 Suffix onset,224,18,10,0,224,Pre-test,S01,Paroxytone,Target,-1,-1
 Suffix onset,224,19,10,0,224,Pre-test,S13,Paroxytone,Target,-1,-1
 Suffix onset,224,20,0,10,224,Pre-test,S11,Paroxytone,Distractor,-1,-1
@@ -575,7 +575,7 @@ Suffix onset,214,9,10,0,214,Pre-test,S11,Oxytone,Target,1,-1
 Suffix onset,214,10,10,0,214,Pre-test,S01,Oxytone,Target,1,-1
 Suffix onset,214,11,0,10,214,Pre-test,S04,Paroxytone,Distractor,-1,-1
 Suffix onset,214,12,0,10,214,Pre-test,S03,Oxytone,Distractor,1,-1
-Suffix onset,214,13,0,0,214,Pre-test,S14,Paroxytone,Neither picture,-1,-1
+Suffix onset,214,13,0,0,214,Pre-test,S14,Paroxytone,Neither word,-1,-1
 Suffix onset,214,14,0,6,214,Pre-test,S15,Oxytone,Distractor,1,-1
 Suffix onset,214,15,10,0,214,Pre-test,S12,Paroxytone,Target,-1,-1
 Suffix onset,214,16,0,10,214,Pre-test,S07,Oxytone,Distractor,1,-1
@@ -625,7 +625,7 @@ Suffix onset,209,11,10,0,209,Pre-test,S16,Paroxytone,Target,-1,-1
 Suffix onset,209,12,0,10,209,Pre-test,S07,Oxytone,Distractor,1,-1
 Suffix onset,209,13,10,0,209,Pre-test,S15,Oxytone,Target,1,-1
 Suffix onset,209,14,0,10,209,Pre-test,S13,Oxytone,Distractor,1,-1
-Suffix onset,209,15,0,0,209,Pre-test,S11,Oxytone,Neither picture,1,-1
+Suffix onset,209,15,0,0,209,Pre-test,S11,Oxytone,Neither word,1,-1
 Suffix onset,209,16,10,0,209,Pre-test,S02,Paroxytone,Target,-1,-1
 Suffix onset,209,17,10,0,209,Pre-test,S12,Paroxytone,Target,-1,-1
 Suffix onset,209,18,10,0,209,Pre-test,S10,Paroxytone,Target,-1,-1
@@ -635,11 +635,11 @@ Suffix onset,207,5,10,0,207,Pre-test,S10,Oxytone,Target,1,-1
 Suffix onset,207,6,0,10,207,Pre-test,S11,Paroxytone,Distractor,-1,-1
 Suffix onset,207,7,10,0,207,Pre-test,S03,Paroxytone,Target,-1,-1
 Suffix onset,207,8,0,10,207,Pre-test,S12,Oxytone,Distractor,1,-1
-Suffix onset,207,9,0,0,207,Pre-test,S04,Oxytone,Neither picture,1,-1
-Suffix onset,207,10,0,0,207,Pre-test,S09,Paroxytone,Neither picture,-1,-1
+Suffix onset,207,9,0,0,207,Pre-test,S04,Oxytone,Neither word,1,-1
+Suffix onset,207,10,0,0,207,Pre-test,S09,Paroxytone,Neither word,-1,-1
 Suffix onset,207,11,10,0,207,Pre-test,S16,Oxytone,Target,1,-1
 Suffix onset,207,12,10,0,207,Pre-test,S01,Paroxytone,Target,-1,-1
-Suffix onset,207,13,0,0,207,Pre-test,S02,Oxytone,Neither picture,1,-1
+Suffix onset,207,13,0,0,207,Pre-test,S02,Oxytone,Neither word,1,-1
 Suffix onset,207,14,10,0,207,Pre-test,S14,Oxytone,Target,1,-1
 Suffix onset,207,15,10,0,207,Pre-test,S08,Oxytone,Target,1,-1
 Suffix onset,207,16,10,0,207,Pre-test,S07,Paroxytone,Target,-1,-1
@@ -679,22 +679,22 @@ Suffix onset,206,17,0,10,206,Pre-test,S13,Oxytone,Distractor,1,-1
 Suffix onset,206,18,10,0,206,Pre-test,S03,Oxytone,Target,1,-1
 Suffix onset,206,19,0,10,206,Pre-test,S09,Oxytone,Distractor,1,-1
 Suffix onset,206,20,0,10,206,Pre-test,S01,Oxytone,Distractor,1,-1
-Suffix onset,201,5,0,0,201,Pre-test,S15,Paroxytone,Neither picture,-1,-1
+Suffix onset,201,5,0,0,201,Pre-test,S15,Paroxytone,Neither word,-1,-1
 Suffix onset,201,6,0,10,201,Pre-test,S08,Oxytone,Distractor,1,-1
 Suffix onset,201,7,10,0,201,Pre-test,S02,Oxytone,Target,1,-1
 Suffix onset,201,8,10,0,201,Pre-test,S14,Oxytone,Target,1,-1
 Suffix onset,201,9,10,0,201,Pre-test,S09,Paroxytone,Target,-1,-1
 Suffix onset,201,10,10,0,201,Pre-test,S13,Paroxytone,Target,-1,-1
-Suffix onset,201,11,0,0,201,Pre-test,S05,Paroxytone,Neither picture,-1,-1
+Suffix onset,201,11,0,0,201,Pre-test,S05,Paroxytone,Neither word,-1,-1
 Suffix onset,201,12,10,0,201,Pre-test,S06,Oxytone,Target,1,-1
 Suffix onset,201,13,0,10,201,Pre-test,S16,Oxytone,Distractor,1,-1
 Suffix onset,201,14,10,0,201,Pre-test,S01,Paroxytone,Target,-1,-1
 Suffix onset,201,15,0,10,201,Pre-test,S12,Oxytone,Distractor,1,-1
 Suffix onset,201,16,10,0,201,Pre-test,S10,Oxytone,Target,1,-1
 Suffix onset,201,17,0,10,201,Pre-test,S11,Paroxytone,Distractor,-1,-1
-Suffix onset,201,18,0,0,201,Pre-test,S03,Paroxytone,Neither picture,-1,-1
+Suffix onset,201,18,0,0,201,Pre-test,S03,Paroxytone,Neither word,-1,-1
 Suffix onset,201,19,0,10,201,Pre-test,S04,Oxytone,Distractor,1,-1
-Suffix onset,201,20,0,0,201,Pre-test,S07,Paroxytone,Neither picture,-1,-1
+Suffix onset,201,20,0,0,201,Pre-test,S07,Paroxytone,Neither word,-1,-1
 Suffix onset,208,5,10,0,208,Pre-test,S16,Paroxytone,Target,-1,-1
 Suffix onset,208,6,10,0,208,Pre-test,S07,Oxytone,Target,1,-1
 Suffix onset,208,7,10,0,208,Pre-test,S04,Paroxytone,Target,-1,-1
@@ -734,28 +734,28 @@ Suffix onset,2210,8,10,0,221,Post-test,S06,Paroxytone,Target,-1,1
 Suffix onset,2210,9,10,0,221,Post-test,S15,Oxytone,Target,1,1
 Suffix onset,2210,10,0,10,221,Post-test,S11,Oxytone,Distractor,1,1
 Suffix onset,2210,11,10,0,221,Post-test,S02,Paroxytone,Target,-1,1
-Suffix onset,2210,12,0,0,221,Post-test,S16,Paroxytone,Neither picture,-1,1
+Suffix onset,2210,12,0,0,221,Post-test,S16,Paroxytone,Neither word,-1,1
 Suffix onset,2210,13,10,0,221,Post-test,S14,Paroxytone,Target,-1,1
 Suffix onset,2210,14,10,0,221,Post-test,S10,Paroxytone,Target,-1,1
 Suffix onset,2210,15,10,0,221,Post-test,S05,Oxytone,Target,1,1
 Suffix onset,2210,16,10,0,221,Post-test,S01,Oxytone,Target,1,1
 Suffix onset,2210,17,10,0,221,Post-test,S08,Paroxytone,Target,-1,1
-Suffix onset,2210,18,0,0,221,Post-test,S13,Oxytone,Neither picture,1,1
-Suffix onset,2210,19,0,0,221,Post-test,S03,Oxytone,Neither picture,1,1
+Suffix onset,2210,18,0,0,221,Post-test,S13,Oxytone,Neither word,1,1
+Suffix onset,2210,19,0,0,221,Post-test,S03,Oxytone,Neither word,1,1
 Suffix onset,2210,20,10,0,221,Post-test,S04,Paroxytone,Target,-1,1
 Subject noun onset,2040,5,10,0,204,Post-test,S01,Paroxytone,Target,-1,1
 Subject noun onset,2040,6,0,10,204,Post-test,S02,Oxytone,Distractor,1,1
 Subject noun onset,2040,7,0,10,204,Post-test,S12,Oxytone,Distractor,1,1
-Subject noun onset,2040,8,0,0,204,Post-test,S03,Paroxytone,Neither picture,-1,1
+Subject noun onset,2040,8,0,0,204,Post-test,S03,Paroxytone,Neither word,-1,1
 Subject noun onset,2040,9,0,10,204,Post-test,S15,Paroxytone,Distractor,-1,1
 Subject noun onset,2040,10,0,10,204,Post-test,S11,Paroxytone,Distractor,-1,1
 Subject noun onset,2040,11,10,0,204,Post-test,S09,Paroxytone,Target,-1,1
 Subject noun onset,2040,12,0,10,204,Post-test,S16,Oxytone,Distractor,1,1
-Subject noun onset,2040,13,0,0,204,Post-test,S13,Paroxytone,Neither picture,-1,1
-Subject noun onset,2040,14,0,0,204,Post-test,S10,Oxytone,Neither picture,1,1
+Subject noun onset,2040,13,0,0,204,Post-test,S13,Paroxytone,Neither word,-1,1
+Subject noun onset,2040,14,0,0,204,Post-test,S10,Oxytone,Neither word,1,1
 Subject noun onset,2040,15,0,8,204,Post-test,S08,Oxytone,Distractor,1,1
-Subject noun onset,2040,16,0,0,204,Post-test,S07,Paroxytone,Neither picture,-1,1
-Subject noun onset,2040,17,0,0,204,Post-test,S06,Oxytone,Neither picture,1,1
+Subject noun onset,2040,16,0,0,204,Post-test,S07,Paroxytone,Neither word,-1,1
+Subject noun onset,2040,17,0,0,204,Post-test,S06,Oxytone,Neither word,1,1
 Subject noun onset,2040,18,10,0,204,Post-test,S04,Oxytone,Target,1,1
 Subject noun onset,2040,19,10,0,204,Post-test,S05,Paroxytone,Target,-1,1
 Subject noun onset,2040,20,0,10,204,Post-test,S14,Oxytone,Distractor,1,1
@@ -768,15 +768,15 @@ Subject noun onset,2280,10,0,10,228,Post-test,S05,Oxytone,Distractor,1,1
 Subject noun onset,2280,11,10,0,228,Post-test,S07,Oxytone,Target,1,1
 Subject noun onset,2280,12,10,0,228,Post-test,S08,Paroxytone,Target,-1,1
 Subject noun onset,2280,13,10,0,228,Post-test,S04,Paroxytone,Target,-1,1
-Subject noun onset,2280,14,0,0,228,Post-test,S11,Oxytone,Neither picture,1,1
-Subject noun onset,2280,15,0,0,228,Post-test,S16,Paroxytone,Neither picture,-1,1
-Subject noun onset,2280,16,0,0,228,Post-test,S03,Oxytone,Neither picture,1,1
+Subject noun onset,2280,14,0,0,228,Post-test,S11,Oxytone,Neither word,1,1
+Subject noun onset,2280,15,0,0,228,Post-test,S16,Paroxytone,Neither word,-1,1
+Subject noun onset,2280,16,0,0,228,Post-test,S03,Oxytone,Neither word,1,1
 Subject noun onset,2280,17,0,10,228,Post-test,S14,Paroxytone,Distractor,-1,1
 Subject noun onset,2280,18,0,10,228,Post-test,S09,Oxytone,Distractor,1,1
 Subject noun onset,2280,19,10,0,228,Post-test,S15,Oxytone,Target,1,1
 Subject noun onset,2280,20,0,10,228,Post-test,S06,Paroxytone,Distractor,-1,1
 Subject noun onset,2070,5,10,0,207,Post-test,S08,Paroxytone,Target,-1,1
-Subject noun onset,2070,6,0,0,207,Post-test,S11,Oxytone,Neither picture,1,1
+Subject noun onset,2070,6,0,0,207,Post-test,S11,Oxytone,Neither word,1,1
 Subject noun onset,2070,7,0,1,207,Post-test,S03,Oxytone,Distractor,1,1
 Subject noun onset,2070,8,0,10,207,Post-test,S13,Oxytone,Distractor,1,1
 Subject noun onset,2070,9,3,0,207,Post-test,S02,Paroxytone,Target,-1,1
@@ -789,15 +789,15 @@ Subject noun onset,2070,15,10,0,207,Post-test,S01,Oxytone,Target,1,1
 Subject noun onset,2070,16,10,0,207,Post-test,S10,Paroxytone,Target,-1,1
 Subject noun onset,2070,17,0,10,207,Post-test,S12,Paroxytone,Distractor,-1,1
 Subject noun onset,2070,18,10,0,207,Post-test,S05,Oxytone,Target,1,1
-Subject noun onset,2070,19,0,0,207,Post-test,S04,Paroxytone,Neither picture,-1,1
+Subject noun onset,2070,19,0,0,207,Post-test,S04,Paroxytone,Neither word,-1,1
 Subject noun onset,2070,20,10,0,207,Post-test,S15,Oxytone,Target,1,1
 Subject noun onset,2220,5,0,10,222,Post-test,S01,Paroxytone,Distractor,-1,1
-Subject noun onset,2220,6,0,0,222,Post-test,S02,Oxytone,Neither picture,1,1
+Subject noun onset,2220,6,0,0,222,Post-test,S02,Oxytone,Neither word,1,1
 Subject noun onset,2220,7,10,0,222,Post-test,S16,Oxytone,Target,1,1
 Subject noun onset,2220,8,10,0,222,Post-test,S04,Oxytone,Target,1,1
 Subject noun onset,2220,9,10,0,222,Post-test,S13,Paroxytone,Target,-1,1
 Subject noun onset,2220,10,10,0,222,Post-test,S07,Paroxytone,Target,-1,1
-Subject noun onset,2220,11,0,0,222,Post-test,S10,Oxytone,Neither picture,1,1
+Subject noun onset,2220,11,0,0,222,Post-test,S10,Oxytone,Neither word,1,1
 Subject noun onset,2220,12,10,0,222,Post-test,S06,Oxytone,Target,1,1
 Subject noun onset,2220,13,10,0,222,Post-test,S03,Paroxytone,Target,-1,1
 Subject noun onset,2220,14,0,10,222,Post-test,S11,Paroxytone,Distractor,-1,1
@@ -815,7 +815,7 @@ Subject noun onset,216,9,0,10,216,Pre-test,S12,Paroxytone,Distractor,-1,-1
 Subject noun onset,216,10,0,10,216,Pre-test,S07,Oxytone,Distractor,1,-1
 Subject noun onset,216,11,0,10,216,Pre-test,S13,Oxytone,Distractor,1,-1
 Subject noun onset,216,12,10,0,216,Pre-test,S03,Oxytone,Target,1,-1
-Subject noun onset,216,13,0,0,216,Pre-test,S04,Paroxytone,Neither picture,-1,-1
+Subject noun onset,216,13,0,0,216,Pre-test,S04,Paroxytone,Neither word,-1,-1
 Subject noun onset,216,14,10,0,216,Pre-test,S16,Paroxytone,Target,-1,-1
 Subject noun onset,216,15,0,10,216,Pre-test,S11,Oxytone,Distractor,1,-1
 Subject noun onset,216,16,0,10,216,Pre-test,S01,Oxytone,Distractor,1,-1
@@ -823,23 +823,23 @@ Subject noun onset,216,17,0,10,216,Pre-test,S06,Paroxytone,Distractor,-1,-1
 Subject noun onset,216,18,10,0,216,Pre-test,S05,Oxytone,Target,1,-1
 Subject noun onset,216,19,10,0,216,Pre-test,S15,Oxytone,Target,1,-1
 Subject noun onset,216,20,0,10,216,Pre-test,S02,Paroxytone,Distractor,-1,-1
-Subject noun onset,229,5,0,0,229,Pre-test,S03,Oxytone,Neither picture,1,-1
-Subject noun onset,229,6,0,0,229,Pre-test,S16,Paroxytone,Neither picture,-1,-1
+Subject noun onset,229,5,0,0,229,Pre-test,S03,Oxytone,Neither word,1,-1
+Subject noun onset,229,6,0,0,229,Pre-test,S16,Paroxytone,Neither word,-1,-1
 Subject noun onset,229,7,10,0,229,Pre-test,S04,Paroxytone,Target,-1,-1
 Subject noun onset,229,8,0,10,229,Pre-test,S13,Oxytone,Distractor,1,-1
 Subject noun onset,229,9,10,0,229,Pre-test,S01,Oxytone,Target,1,-1
-Subject noun onset,229,10,0,0,229,Pre-test,S09,Oxytone,Neither picture,1,-1
-Subject noun onset,229,11,0,0,229,Pre-test,S11,Oxytone,Neither picture,1,-1
+Subject noun onset,229,10,0,0,229,Pre-test,S09,Oxytone,Neither word,1,-1
+Subject noun onset,229,11,0,0,229,Pre-test,S11,Oxytone,Neither word,1,-1
 Subject noun onset,229,12,10,0,229,Pre-test,S10,Paroxytone,Target,-1,-1
-Subject noun onset,229,13,0,0,229,Pre-test,S02,Paroxytone,Neither picture,-1,-1
+Subject noun onset,229,13,0,0,229,Pre-test,S02,Paroxytone,Neither word,-1,-1
 Subject noun onset,229,14,0,10,229,Pre-test,S15,Oxytone,Distractor,1,-1
-Subject noun onset,229,15,0,0,229,Pre-test,S05,Oxytone,Neither picture,1,-1
+Subject noun onset,229,15,0,0,229,Pre-test,S05,Oxytone,Neither word,1,-1
 Subject noun onset,229,16,0,10,229,Pre-test,S14,Paroxytone,Distractor,-1,-1
 Subject noun onset,229,17,0,10,229,Pre-test,S06,Paroxytone,Distractor,-1,-1
 Subject noun onset,229,18,0,10,229,Pre-test,S07,Oxytone,Distractor,1,-1
 Subject noun onset,229,19,10,0,229,Pre-test,S08,Paroxytone,Target,-1,-1
-Subject noun onset,229,20,0,0,229,Pre-test,S12,Paroxytone,Neither picture,-1,-1
-Subject noun onset,2160,6,0,0,216,Post-test,S13,Paroxytone,Neither picture,-1,1
+Subject noun onset,229,20,0,0,229,Pre-test,S12,Paroxytone,Neither word,-1,-1
+Subject noun onset,2160,6,0,0,216,Post-test,S13,Paroxytone,Neither word,-1,1
 Subject noun onset,2160,7,10,0,216,Post-test,S06,Oxytone,Target,1,1
 Subject noun onset,2160,8,0,10,216,Post-test,S04,Oxytone,Distractor,1,1
 Subject noun onset,2160,9,0,10,216,Post-test,S16,Oxytone,Distractor,1,1
@@ -853,43 +853,43 @@ Subject noun onset,2160,16,10,0,216,Post-test,S12,Oxytone,Target,1,1
 Subject noun onset,2160,17,0,10,216,Post-test,S02,Oxytone,Distractor,1,1
 Subject noun onset,2160,18,10,0,216,Post-test,S11,Paroxytone,Target,-1,1
 Subject noun onset,2160,19,0,10,216,Post-test,S15,Paroxytone,Distractor,-1,1
-Subject noun onset,2160,20,0,0,216,Post-test,S07,Paroxytone,Neither picture,-1,1
+Subject noun onset,2160,20,0,0,216,Post-test,S07,Paroxytone,Neither word,-1,1
 Subject noun onset,2160,21,0,10,216,Post-test,S08,Oxytone,Distractor,1,1
 Subject noun onset,211,5,10,0,211,Pre-test,S03,Paroxytone,Target,-1,-1
 Subject noun onset,211,6,0,10,211,Pre-test,S13,Paroxytone,Distractor,-1,-1
 Subject noun onset,211,7,10,0,211,Pre-test,S01,Paroxytone,Target,-1,-1
-Subject noun onset,211,8,0,0,211,Pre-test,S14,Oxytone,Neither picture,1,-1
+Subject noun onset,211,8,0,0,211,Pre-test,S14,Oxytone,Neither word,1,-1
 Subject noun onset,211,9,10,0,211,Pre-test,S06,Oxytone,Target,1,-1
 Subject noun onset,211,10,10,0,211,Pre-test,S05,Paroxytone,Target,-1,-1
-Subject noun onset,211,11,0,0,211,Pre-test,S09,Paroxytone,Neither picture,-1,-1
+Subject noun onset,211,11,0,0,211,Pre-test,S09,Paroxytone,Neither word,-1,-1
 Subject noun onset,211,12,0,10,211,Pre-test,S07,Paroxytone,Distractor,-1,-1
 Subject noun onset,211,13,0,10,211,Pre-test,S16,Oxytone,Distractor,1,-1
 Subject noun onset,211,14,10,0,211,Pre-test,S02,Oxytone,Target,1,-1
 Subject noun onset,211,15,10,0,211,Pre-test,S11,Paroxytone,Target,-1,-1
-Subject noun onset,211,16,0,0,211,Pre-test,S12,Oxytone,Neither picture,1,-1
+Subject noun onset,211,16,0,0,211,Pre-test,S12,Oxytone,Neither word,1,-1
 Subject noun onset,211,17,0,10,211,Pre-test,S08,Oxytone,Distractor,1,-1
-Subject noun onset,211,18,0,0,211,Pre-test,S10,Oxytone,Neither picture,1,-1
+Subject noun onset,211,18,0,0,211,Pre-test,S10,Oxytone,Neither word,1,-1
 Subject noun onset,211,19,0,10,211,Pre-test,S04,Oxytone,Distractor,1,-1
 Subject noun onset,211,20,0,10,211,Pre-test,S15,Paroxytone,Distractor,-1,-1
 Subject noun onset,227,5,10,0,227,Pre-test,S05,Oxytone,Target,1,-1
-Subject noun onset,227,6,0,0,227,Pre-test,S14,Paroxytone,Neither picture,-1,-1
-Subject noun onset,227,7,0,0,227,Pre-test,S03,Oxytone,Neither picture,1,-1
-Subject noun onset,227,8,0,0,227,Pre-test,S13,Oxytone,Neither picture,1,-1
+Subject noun onset,227,6,0,0,227,Pre-test,S14,Paroxytone,Neither word,-1,-1
+Subject noun onset,227,7,0,0,227,Pre-test,S03,Oxytone,Neither word,1,-1
+Subject noun onset,227,8,0,0,227,Pre-test,S13,Oxytone,Neither word,1,-1
 Subject noun onset,227,9,0,10,227,Pre-test,S07,Oxytone,Distractor,1,-1
 Subject noun onset,227,10,10,0,227,Pre-test,S15,Oxytone,Target,1,-1
 Subject noun onset,227,11,0,10,227,Pre-test,S12,Paroxytone,Distractor,-1,-1
 Subject noun onset,227,12,0,10,227,Pre-test,S06,Paroxytone,Distractor,-1,-1
-Subject noun onset,227,13,0,0,227,Pre-test,S04,Paroxytone,Neither picture,-1,-1
+Subject noun onset,227,13,0,0,227,Pre-test,S04,Paroxytone,Neither word,-1,-1
 Subject noun onset,227,14,10,0,227,Pre-test,S10,Paroxytone,Target,-1,-1
-Subject noun onset,227,15,0,0,227,Pre-test,S11,Oxytone,Neither picture,1,-1
-Subject noun onset,227,16,0,0,227,Pre-test,S16,Paroxytone,Neither picture,-1,-1
+Subject noun onset,227,15,0,0,227,Pre-test,S11,Oxytone,Neither word,1,-1
+Subject noun onset,227,16,0,0,227,Pre-test,S16,Paroxytone,Neither word,-1,-1
 Subject noun onset,227,17,0,10,227,Pre-test,S01,Oxytone,Distractor,1,-1
-Subject noun onset,227,18,0,0,227,Pre-test,S08,Paroxytone,Neither picture,-1,-1
+Subject noun onset,227,18,0,0,227,Pre-test,S08,Paroxytone,Neither word,-1,-1
 Subject noun onset,227,19,10,0,227,Pre-test,S09,Oxytone,Target,1,-1
 Subject noun onset,227,20,0,10,227,Pre-test,S02,Paroxytone,Distractor,-1,-1
 Subject noun onset,218,5,0,10,218,Pre-test,S08,Paroxytone,Distractor,-1,-1
 Subject noun onset,218,6,0,10,218,Pre-test,S11,Oxytone,Distractor,1,-1
-Subject noun onset,218,7,0,0,218,Pre-test,S01,Oxytone,Neither picture,1,-1
+Subject noun onset,218,7,0,0,218,Pre-test,S01,Oxytone,Neither word,1,-1
 Subject noun onset,218,8,0,10,218,Pre-test,S09,Oxytone,Distractor,1,-1
 Subject noun onset,218,9,10,0,218,Pre-test,S02,Paroxytone,Target,-1,-1
 Subject noun onset,218,10,10,0,218,Pre-test,S03,Oxytone,Target,1,-1
@@ -910,7 +910,7 @@ Subject noun onset,220,8,0,10,220,Pre-test,S10,Paroxytone,Distractor,-1,-1
 Subject noun onset,220,9,10,0,220,Pre-test,S01,Oxytone,Target,1,-1
 Subject noun onset,220,10,0,10,220,Pre-test,S16,Paroxytone,Distractor,-1,-1
 Subject noun onset,220,11,0,10,220,Pre-test,S05,Oxytone,Distractor,1,-1
-Subject noun onset,220,12,0,0,220,Pre-test,S15,Oxytone,Neither picture,1,-1
+Subject noun onset,220,12,0,0,220,Pre-test,S15,Oxytone,Neither word,1,-1
 Subject noun onset,220,13,0,10,220,Pre-test,S12,Paroxytone,Distractor,-1,-1
 Subject noun onset,220,14,0,10,220,Pre-test,S02,Paroxytone,Distractor,-1,-1
 Subject noun onset,220,15,0,10,220,Pre-test,S09,Oxytone,Distractor,1,-1
@@ -918,7 +918,7 @@ Subject noun onset,220,16,10,0,220,Pre-test,S14,Paroxytone,Target,-1,-1
 Subject noun onset,220,17,0,10,220,Pre-test,S04,Paroxytone,Distractor,-1,-1
 Subject noun onset,220,18,10,0,220,Pre-test,S11,Oxytone,Target,1,-1
 Subject noun onset,220,19,0,10,220,Pre-test,S13,Oxytone,Distractor,1,-1
-Subject noun onset,220,20,0,0,220,Pre-test,S06,Paroxytone,Neither picture,-1,-1
+Subject noun onset,220,20,0,0,220,Pre-test,S06,Paroxytone,Neither word,-1,-1
 Subject noun onset,221,5,10,0,221,Pre-test,S15,Paroxytone,Target,-1,-1
 Subject noun onset,221,6,0,10,221,Pre-test,S07,Paroxytone,Distractor,-1,-1
 Subject noun onset,221,7,0,10,221,Pre-test,S01,Paroxytone,Distractor,-1,-1
@@ -928,11 +928,11 @@ Subject noun onset,221,10,0,10,221,Pre-test,S09,Paroxytone,Distractor,-1,-1
 Subject noun onset,221,11,10,0,221,Pre-test,S03,Paroxytone,Target,-1,-1
 Subject noun onset,221,13,0,10,221,Pre-test,S06,Oxytone,Distractor,1,-1
 Subject noun onset,221,14,10,0,221,Pre-test,S02,Oxytone,Target,1,-1
-Subject noun onset,221,15,0,0,221,Pre-test,S14,Oxytone,Neither picture,1,-1
-Subject noun onset,221,16,0,0,221,Pre-test,S11,Paroxytone,Neither picture,-1,-1
+Subject noun onset,221,15,0,0,221,Pre-test,S14,Oxytone,Neither word,1,-1
+Subject noun onset,221,16,0,0,221,Pre-test,S11,Paroxytone,Neither word,-1,-1
 Subject noun onset,221,18,0,10,221,Pre-test,S16,Oxytone,Distractor,1,-1
 Subject noun onset,221,19,0,10,221,Pre-test,S10,Oxytone,Distractor,1,-1
-Subject noun onset,221,20,0,0,221,Pre-test,S05,Paroxytone,Neither picture,-1,-1
+Subject noun onset,221,20,0,0,221,Pre-test,S05,Paroxytone,Neither word,-1,-1
 Subject noun onset,226,5,10,0,226,Pre-test,S12,Oxytone,Target,1,-1
 Subject noun onset,226,6,0,10,226,Pre-test,S04,Oxytone,Distractor,1,-1
 Subject noun onset,226,7,10,0,226,Pre-test,S01,Paroxytone,Target,-1,-1
@@ -945,7 +945,7 @@ Subject noun onset,226,13,0,10,226,Pre-test,S08,Oxytone,Distractor,1,-1
 Subject noun onset,226,14,0,10,226,Pre-test,S03,Paroxytone,Distractor,-1,-1
 Subject noun onset,226,15,10,0,226,Pre-test,S05,Paroxytone,Target,-1,-1
 Subject noun onset,226,16,0,10,226,Pre-test,S16,Oxytone,Distractor,1,-1
-Subject noun onset,226,17,0,0,226,Pre-test,S13,Paroxytone,Neither picture,-1,-1
+Subject noun onset,226,17,0,0,226,Pre-test,S13,Paroxytone,Neither word,-1,-1
 Subject noun onset,226,18,0,10,226,Pre-test,S11,Paroxytone,Distractor,-1,-1
 Subject noun onset,226,19,10,0,226,Pre-test,S06,Oxytone,Target,1,-1
 Subject noun onset,226,20,0,10,226,Pre-test,S15,Paroxytone,Distractor,-1,-1
@@ -956,31 +956,31 @@ Subject noun onset,219,8,10,0,219,Pre-test,S04,Oxytone,Target,1,-1
 Subject noun onset,219,9,0,10,219,Pre-test,S11,Paroxytone,Distractor,-1,-1
 Subject noun onset,219,10,0,10,219,Pre-test,S14,Oxytone,Distractor,1,-1
 Subject noun onset,219,11,10,0,219,Pre-test,S12,Oxytone,Target,1,-1
-Subject noun onset,219,12,0,0,219,Pre-test,S03,Paroxytone,Neither picture,-1,-1
-Subject noun onset,219,13,0,0,219,Pre-test,S01,Paroxytone,Neither picture,-1,-1
+Subject noun onset,219,12,0,0,219,Pre-test,S03,Paroxytone,Neither word,-1,-1
+Subject noun onset,219,13,0,0,219,Pre-test,S01,Paroxytone,Neither word,-1,-1
 Subject noun onset,219,14,10,0,219,Pre-test,S05,Paroxytone,Target,-1,-1
 Subject noun onset,219,15,0,10,219,Pre-test,S09,Paroxytone,Distractor,-1,-1
-Subject noun onset,219,16,0,0,219,Pre-test,S15,Paroxytone,Neither picture,-1,-1
-Subject noun onset,219,17,0,0,219,Pre-test,S16,Oxytone,Neither picture,1,-1
+Subject noun onset,219,16,0,0,219,Pre-test,S15,Paroxytone,Neither word,-1,-1
+Subject noun onset,219,17,0,0,219,Pre-test,S16,Oxytone,Neither word,1,-1
 Subject noun onset,219,18,0,10,219,Pre-test,S13,Paroxytone,Distractor,-1,-1
 Subject noun onset,219,19,10,0,219,Pre-test,S06,Oxytone,Target,1,-1
 Subject noun onset,219,20,10,0,219,Pre-test,S02,Oxytone,Target,1,-1
-Subject noun onset,210,5,0,0,210,Pre-test,S02,Paroxytone,Neither picture,-1,-1
+Subject noun onset,210,5,0,0,210,Pre-test,S02,Paroxytone,Neither word,-1,-1
 Subject noun onset,210,6,0,10,210,Pre-test,S10,Paroxytone,Distractor,-1,-1
 Subject noun onset,210,7,0,10,210,Pre-test,S09,Oxytone,Distractor,1,-1
 Subject noun onset,210,8,5,0,210,Pre-test,S07,Oxytone,Target,1,-1
 Subject noun onset,210,9,0,1,210,Pre-test,S06,Paroxytone,Distractor,-1,-1
 Subject noun onset,210,10,0,10,210,Pre-test,S14,Paroxytone,Distractor,-1,-1
 Subject noun onset,210,11,10,0,210,Pre-test,S04,Paroxytone,Target,-1,-1
-Subject noun onset,210,12,0,0,210,Pre-test,S05,Oxytone,Neither picture,1,-1
+Subject noun onset,210,12,0,0,210,Pre-test,S05,Oxytone,Neither word,1,-1
 Subject noun onset,210,13,0,10,210,Pre-test,S13,Oxytone,Distractor,1,-1
 Subject noun onset,210,14,0,10,210,Pre-test,S15,Oxytone,Distractor,1,-1
-Subject noun onset,210,15,0,0,210,Pre-test,S16,Paroxytone,Neither picture,-1,-1
+Subject noun onset,210,15,0,0,210,Pre-test,S16,Paroxytone,Neither word,-1,-1
 Subject noun onset,210,16,10,0,210,Pre-test,S11,Oxytone,Target,1,-1
 Subject noun onset,210,17,0,10,210,Pre-test,S01,Oxytone,Distractor,1,-1
 Subject noun onset,210,18,10,0,210,Pre-test,S08,Paroxytone,Target,-1,-1
-Subject noun onset,210,19,0,0,210,Pre-test,S12,Paroxytone,Neither picture,-1,-1
-Subject noun onset,210,20,0,0,210,Pre-test,S03,Oxytone,Neither picture,1,-1
+Subject noun onset,210,19,0,0,210,Pre-test,S12,Paroxytone,Neither word,-1,-1
+Subject noun onset,210,20,0,0,210,Pre-test,S03,Oxytone,Neither word,1,-1
 Subject noun onset,217,5,0,10,217,Pre-test,S04,Oxytone,Distractor,1,-1
 Subject noun onset,217,6,0,10,217,Pre-test,S14,Oxytone,Distractor,1,-1
 Subject noun onset,217,7,0,10,217,Pre-test,S11,Paroxytone,Distractor,-1,-1
@@ -990,7 +990,7 @@ Subject noun onset,217,10,0,10,217,Pre-test,S03,Paroxytone,Distractor,-1,-1
 Subject noun onset,217,11,0,10,217,Pre-test,S10,Oxytone,Distractor,1,-1
 Subject noun onset,217,12,10,0,217,Pre-test,S05,Paroxytone,Target,-1,-1
 Subject noun onset,217,13,10,0,217,Pre-test,S07,Paroxytone,Target,-1,-1
-Subject noun onset,217,14,0,0,217,Pre-test,S08,Oxytone,Neither picture,1,-1
+Subject noun onset,217,14,0,0,217,Pre-test,S08,Oxytone,Neither word,1,-1
 Subject noun onset,217,15,0,10,217,Pre-test,S02,Oxytone,Distractor,1,-1
 Subject noun onset,217,16,0,10,217,Pre-test,S09,Paroxytone,Distractor,-1,-1
 Subject noun onset,217,17,0,10,217,Pre-test,S06,Oxytone,Distractor,1,-1
@@ -998,7 +998,7 @@ Subject noun onset,217,18,0,10,217,Pre-test,S12,Oxytone,Distractor,1,-1
 Subject noun onset,217,19,0,10,217,Pre-test,S13,Paroxytone,Distractor,-1,-1
 Subject noun onset,217,20,0,10,217,Pre-test,S15,Paroxytone,Distractor,-1,-1
 Subject noun onset,228,5,0,10,228,Pre-test,S07,Paroxytone,Distractor,-1,-1
-Subject noun onset,228,6,0,0,228,Pre-test,S08,Oxytone,Neither picture,1,-1
+Subject noun onset,228,6,0,0,228,Pre-test,S08,Oxytone,Neither word,1,-1
 Subject noun onset,228,7,10,0,228,Pre-test,S02,Oxytone,Target,1,-1
 Subject noun onset,228,8,10,0,228,Pre-test,S13,Paroxytone,Target,-1,-1
 Subject noun onset,228,9,10,0,228,Pre-test,S12,Oxytone,Target,1,-1
@@ -1013,24 +1013,24 @@ Subject noun onset,228,17,10,0,228,Pre-test,S14,Oxytone,Target,1,-1
 Subject noun onset,228,18,10,0,228,Pre-test,S05,Paroxytone,Target,-1,-1
 Subject noun onset,228,19,0,10,228,Pre-test,S04,Oxytone,Distractor,1,-1
 Subject noun onset,228,20,0,10,228,Pre-test,S15,Paroxytone,Distractor,-1,-1
-Subject noun onset,2110,6,0,0,211,Post-test,S07,Oxytone,Neither picture,1,1
-Subject noun onset,2110,7,0,0,211,Post-test,S10,Paroxytone,Neither picture,-1,1
+Subject noun onset,2110,6,0,0,211,Post-test,S07,Oxytone,Neither word,1,1
+Subject noun onset,2110,7,0,0,211,Post-test,S10,Paroxytone,Neither word,-1,1
 Subject noun onset,2110,8,0,10,211,Post-test,S01,Oxytone,Distractor,1,1
 Subject noun onset,2110,9,0,10,211,Post-test,S15,Oxytone,Distractor,1,1
 Subject noun onset,2110,10,0,10,211,Post-test,S14,Paroxytone,Distractor,-1,1
-Subject noun onset,2110,11,0,0,211,Post-test,S03,Oxytone,Neither picture,1,1
-Subject noun onset,2110,12,0,0,211,Post-test,S05,Oxytone,Neither picture,1,1
-Subject noun onset,2110,13,0,0,211,Post-test,S13,Oxytone,Neither picture,1,1
+Subject noun onset,2110,11,0,0,211,Post-test,S03,Oxytone,Neither word,1,1
+Subject noun onset,2110,12,0,0,211,Post-test,S05,Oxytone,Neither word,1,1
+Subject noun onset,2110,13,0,0,211,Post-test,S13,Oxytone,Neither word,1,1
 Subject noun onset,2110,14,10,0,211,Post-test,S08,Paroxytone,Target,-1,1
 Subject noun onset,2110,15,10,0,211,Post-test,S16,Paroxytone,Target,-1,1
 Subject noun onset,2110,16,0,10,211,Post-test,S11,Oxytone,Distractor,1,1
-Subject noun onset,2110,17,0,0,211,Post-test,S12,Paroxytone,Neither picture,-1,1
-Subject noun onset,2110,19,0,0,211,Post-test,S04,Paroxytone,Neither picture,-1,1
-Subject noun onset,2110,20,0,0,211,Post-test,S02,Paroxytone,Neither picture,-1,1
-Subject noun onset,204,5,0,0,204,Pre-test,S02,Paroxytone,Neither picture,-1,-1
+Subject noun onset,2110,17,0,0,211,Post-test,S12,Paroxytone,Neither word,-1,1
+Subject noun onset,2110,19,0,0,211,Post-test,S04,Paroxytone,Neither word,-1,1
+Subject noun onset,2110,20,0,0,211,Post-test,S02,Paroxytone,Neither word,-1,1
+Subject noun onset,204,5,0,0,204,Pre-test,S02,Paroxytone,Neither word,-1,-1
 Subject noun onset,204,6,10,0,204,Pre-test,S11,Oxytone,Target,1,-1
-Subject noun onset,204,7,0,0,204,Pre-test,S08,Paroxytone,Neither picture,-1,-1
-Subject noun onset,204,8,0,0,204,Pre-test,S13,Oxytone,Neither picture,1,-1
+Subject noun onset,204,7,0,0,204,Pre-test,S08,Paroxytone,Neither word,-1,-1
+Subject noun onset,204,8,0,0,204,Pre-test,S13,Oxytone,Neither word,1,-1
 Subject noun onset,204,9,10,0,204,Pre-test,S06,Paroxytone,Target,-1,-1
 Subject noun onset,204,10,10,0,204,Pre-test,S05,Oxytone,Target,1,-1
 Subject noun onset,204,11,10,0,204,Pre-test,S12,Paroxytone,Target,-1,-1
@@ -1038,16 +1038,16 @@ Subject noun onset,204,12,10,0,204,Pre-test,S16,Paroxytone,Target,-1,-1
 Subject noun onset,204,13,0,10,204,Pre-test,S09,Oxytone,Distractor,1,-1
 Subject noun onset,204,14,10,0,204,Pre-test,S03,Oxytone,Target,1,-1
 Subject noun onset,204,15,10,0,204,Pre-test,S10,Paroxytone,Target,-1,-1
-Subject noun onset,204,16,0,0,204,Pre-test,S15,Oxytone,Neither picture,1,-1
+Subject noun onset,204,16,0,0,204,Pre-test,S15,Oxytone,Neither word,1,-1
 Subject noun onset,204,17,10,0,204,Pre-test,S14,Paroxytone,Target,-1,-1
-Subject noun onset,204,18,0,0,204,Pre-test,S01,Oxytone,Neither picture,1,-1
+Subject noun onset,204,18,0,0,204,Pre-test,S01,Oxytone,Neither word,1,-1
 Subject noun onset,204,19,0,10,204,Pre-test,S04,Paroxytone,Distractor,-1,-1
 Subject noun onset,204,20,10,0,204,Pre-test,S07,Oxytone,Target,1,-1
 Subject noun onset,203,6,10,0,203,Pre-test,S16,Oxytone,Target,1,-1
 Subject noun onset,203,7,0,10,203,Pre-test,S11,Paroxytone,Distractor,-1,-1
-Subject noun onset,203,8,0,0,203,Pre-test,S09,Paroxytone,Neither picture,-1,-1
+Subject noun onset,203,8,0,0,203,Pre-test,S09,Paroxytone,Neither word,-1,-1
 Subject noun onset,203,9,0,10,203,Pre-test,S02,Oxytone,Distractor,1,-1
-Subject noun onset,203,10,0,0,203,Pre-test,S08,Oxytone,Neither picture,1,-1
+Subject noun onset,203,10,0,0,203,Pre-test,S08,Oxytone,Neither word,1,-1
 Subject noun onset,203,11,0,10,203,Pre-test,S06,Oxytone,Distractor,1,-1
 Subject noun onset,203,12,0,10,203,Pre-test,S13,Paroxytone,Distractor,-1,-1
 Subject noun onset,203,13,0,10,203,Pre-test,S12,Oxytone,Distractor,1,-1
@@ -1063,29 +1063,29 @@ Subject noun onset,2120,6,0,10,212,Post-test,S02,Oxytone,Distractor,1,1
 Subject noun onset,2120,7,10,0,212,Post-test,S14,Oxytone,Target,1,1
 Subject noun onset,2120,8,10,0,212,Post-test,S12,Oxytone,Target,1,1
 Subject noun onset,2120,9,0,10,212,Post-test,S03,Paroxytone,Distractor,-1,1
-Subject noun onset,2120,10,0,0,212,Post-test,S10,Oxytone,Neither picture,1,1
+Subject noun onset,2120,10,0,0,212,Post-test,S10,Oxytone,Neither word,1,1
 Subject noun onset,2120,11,10,0,212,Post-test,S01,Paroxytone,Target,-1,1
-Subject noun onset,2120,12,0,0,212,Post-test,S06,Oxytone,Neither picture,1,1
+Subject noun onset,2120,12,0,0,212,Post-test,S06,Oxytone,Neither word,1,1
 Subject noun onset,2120,13,0,10,212,Post-test,S09,Paroxytone,Distractor,-1,1
 Subject noun onset,2120,14,0,10,212,Post-test,S04,Oxytone,Distractor,1,1
-Subject noun onset,2120,15,0,0,212,Post-test,S16,Oxytone,Neither picture,1,1
-Subject noun onset,2120,16,0,0,212,Post-test,S07,Paroxytone,Neither picture,-1,1
+Subject noun onset,2120,15,0,0,212,Post-test,S16,Oxytone,Neither word,1,1
+Subject noun onset,2120,16,0,0,212,Post-test,S07,Paroxytone,Neither word,-1,1
 Subject noun onset,2120,17,0,10,212,Post-test,S08,Oxytone,Distractor,1,1
 Subject noun onset,2120,18,10,0,212,Post-test,S15,Paroxytone,Target,-1,1
-Subject noun onset,2120,19,0,0,212,Post-test,S05,Paroxytone,Neither picture,-1,1
+Subject noun onset,2120,19,0,0,212,Post-test,S05,Paroxytone,Neither word,-1,1
 Subject noun onset,2120,20,0,10,212,Post-test,S13,Paroxytone,Distractor,-1,1
 Subject noun onset,202,5,10,0,202,Pre-test,S06,Paroxytone,Target,-1,-1
 Subject noun onset,202,6,0,10,202,Pre-test,S09,Oxytone,Distractor,1,-1
-Subject noun onset,202,7,0,0,202,Pre-test,S01,Oxytone,Neither picture,1,-1
+Subject noun onset,202,7,0,0,202,Pre-test,S01,Oxytone,Neither word,1,-1
 Subject noun onset,202,8,10,0,202,Pre-test,S03,Oxytone,Target,1,-1
 Subject noun onset,202,9,10,0,202,Pre-test,S12,Paroxytone,Target,-1,-1
 Subject noun onset,202,10,10,0,202,Pre-test,S04,Paroxytone,Target,-1,-1
 Subject noun onset,202,11,10,0,202,Pre-test,S16,Paroxytone,Target,-1,-1
 Subject noun onset,202,12,0,11,202,Pre-test,S14,Paroxytone,Distractor,-1,-1
 Subject noun onset,202,13,10,0,202,Pre-test,S15,Oxytone,Target,1,-1
-Subject noun onset,202,14,0,0,202,Pre-test,S02,Paroxytone,Neither picture,-1,-1
+Subject noun onset,202,14,0,0,202,Pre-test,S02,Paroxytone,Neither word,-1,-1
 Subject noun onset,202,15,0,10,202,Pre-test,S13,Oxytone,Distractor,1,-1
-Subject noun onset,202,16,0,0,202,Pre-test,S10,Paroxytone,Neither picture,-1,-1
+Subject noun onset,202,16,0,0,202,Pre-test,S10,Paroxytone,Neither word,-1,-1
 Subject noun onset,202,17,0,10,202,Pre-test,S07,Oxytone,Distractor,1,-1
 Subject noun onset,202,18,10,0,202,Pre-test,S08,Paroxytone,Target,-1,-1
 Subject noun onset,202,19,10,0,202,Pre-test,S11,Oxytone,Target,1,-1
@@ -1103,11 +1103,11 @@ Subject noun onset,205,14,0,10,205,Pre-test,S06,Oxytone,Distractor,1,-1
 Subject noun onset,205,15,10,0,205,Pre-test,S01,Paroxytone,Target,-1,-1
 Subject noun onset,205,16,0,5,205,Pre-test,S07,Paroxytone,Distractor,-1,-1
 Subject noun onset,205,17,0,10,205,Pre-test,S02,Oxytone,Distractor,1,-1
-Subject noun onset,205,18,0,0,205,Pre-test,S14,Oxytone,Neither picture,1,-1
+Subject noun onset,205,18,0,0,205,Pre-test,S14,Oxytone,Neither word,1,-1
 Subject noun onset,205,19,0,10,205,Pre-test,S11,Paroxytone,Distractor,-1,-1
 Subject noun onset,205,20,10,0,205,Pre-test,S15,Paroxytone,Target,-1,-1
 Subject noun onset,2030,5,0,10,203,Post-test,S10,Paroxytone,Distractor,-1,1
-Subject noun onset,2030,6,0,0,203,Post-test,S02,Paroxytone,Neither picture,-1,1
+Subject noun onset,2030,6,0,0,203,Post-test,S02,Paroxytone,Neither word,-1,1
 Subject noun onset,2030,7,0,10,203,Post-test,S16,Paroxytone,Distractor,-1,1
 Subject noun onset,2030,8,0,10,203,Post-test,S05,Oxytone,Distractor,1,1
 Subject noun onset,2030,9,0,10,203,Post-test,S04,Paroxytone,Distractor,-1,1
@@ -1117,9 +1117,9 @@ Subject noun onset,2030,12,0,10,203,Post-test,S13,Oxytone,Distractor,1,1
 Subject noun onset,2030,13,0,10,203,Post-test,S15,Oxytone,Distractor,1,1
 Subject noun onset,2030,14,10,0,203,Post-test,S06,Paroxytone,Target,-1,1
 Subject noun onset,2030,15,0,10,203,Post-test,S08,Paroxytone,Distractor,-1,1
-Subject noun onset,2030,16,0,0,203,Post-test,S12,Paroxytone,Neither picture,-1,1
-Subject noun onset,2030,17,0,0,203,Post-test,S03,Oxytone,Neither picture,1,1
-Subject noun onset,2030,18,0,0,203,Post-test,S09,Oxytone,Neither picture,1,1
+Subject noun onset,2030,16,0,0,203,Post-test,S12,Paroxytone,Neither word,-1,1
+Subject noun onset,2030,17,0,0,203,Post-test,S03,Oxytone,Neither word,1,1
+Subject noun onset,2030,18,0,0,203,Post-test,S09,Oxytone,Neither word,1,1
 Subject noun onset,2030,19,10,0,203,Post-test,S01,Oxytone,Target,1,1
 Subject noun onset,2030,20,10,0,203,Post-test,S11,Oxytone,Target,1,1
 Subject noun onset,2260,5,10,0,226,Post-test,S07,Oxytone,Target,1,1
@@ -1129,7 +1129,7 @@ Subject noun onset,2260,8,10,0,226,Post-test,S16,Paroxytone,Target,-1,1
 Subject noun onset,2260,9,1,0,226,Post-test,S15,Oxytone,Target,1,1
 Subject noun onset,2260,10,10,0,226,Post-test,S03,Oxytone,Target,1,1
 Subject noun onset,2260,11,0,10,226,Post-test,S05,Oxytone,Distractor,1,1
-Subject noun onset,2260,12,0,0,226,Post-test,S02,Paroxytone,Neither picture,-1,1
+Subject noun onset,2260,12,0,0,226,Post-test,S02,Paroxytone,Neither word,-1,1
 Subject noun onset,2260,13,0,10,226,Post-test,S10,Paroxytone,Distractor,-1,1
 Subject noun onset,2260,14,0,10,226,Post-test,S01,Oxytone,Distractor,1,1
 Subject noun onset,2260,15,0,10,226,Post-test,S14,Paroxytone,Distractor,-1,1
@@ -1151,23 +1151,23 @@ Subject noun onset,2250,14,0,10,225,Post-test,S08,Oxytone,Distractor,1,1
 Subject noun onset,2250,15,10,0,225,Post-test,S16,Oxytone,Target,1,1
 Subject noun onset,2250,16,10,0,225,Post-test,S06,Oxytone,Target,1,1
 Subject noun onset,2250,17,0,10,225,Post-test,S04,Oxytone,Distractor,1,1
-Subject noun onset,2250,18,0,0,225,Post-test,S11,Paroxytone,Neither picture,-1,1
+Subject noun onset,2250,18,0,0,225,Post-test,S11,Paroxytone,Neither word,-1,1
 Subject noun onset,2250,19,10,0,225,Post-test,S02,Oxytone,Target,1,1
 Subject noun onset,2250,20,10,0,225,Post-test,S07,Paroxytone,Target,-1,1
 Subject noun onset,2010,5,10,0,201,Post-test,S12,Paroxytone,Target,-1,1
 Subject noun onset,2010,6,10,0,201,Post-test,S16,Paroxytone,Target,-1,1
-Subject noun onset,2010,7,0,0,201,Post-test,S04,Paroxytone,Neither picture,-1,1
+Subject noun onset,2010,7,0,0,201,Post-test,S04,Paroxytone,Neither word,-1,1
 Subject noun onset,2010,8,10,0,201,Post-test,S01,Oxytone,Target,1,1
 Subject noun onset,2010,9,5,0,201,Post-test,S07,Oxytone,Target,1,1
 Subject noun onset,2010,10,0,10,201,Post-test,S05,Oxytone,Distractor,1,1
 Subject noun onset,2010,11,10,0,201,Post-test,S15,Oxytone,Target,1,1
-Subject noun onset,2010,12,0,0,201,Post-test,S06,Paroxytone,Neither picture,-1,1
+Subject noun onset,2010,12,0,0,201,Post-test,S06,Paroxytone,Neither word,-1,1
 Subject noun onset,2010,13,10,0,201,Post-test,S02,Paroxytone,Target,-1,1
 Subject noun onset,2010,14,10,0,201,Post-test,S14,Paroxytone,Target,-1,1
-Subject noun onset,2010,15,0,0,201,Post-test,S10,Paroxytone,Neither picture,-1,1
+Subject noun onset,2010,15,0,0,201,Post-test,S10,Paroxytone,Neither word,-1,1
 Subject noun onset,2010,16,10,0,201,Post-test,S03,Oxytone,Target,1,1
 Subject noun onset,2010,17,0,10,201,Post-test,S11,Oxytone,Distractor,1,1
-Subject noun onset,2010,18,0,0,201,Post-test,S13,Oxytone,Neither picture,1,1
+Subject noun onset,2010,18,0,0,201,Post-test,S13,Oxytone,Neither word,1,1
 Subject noun onset,2010,19,0,10,201,Post-test,S09,Oxytone,Distractor,1,1
 Subject noun onset,2010,20,10,0,201,Post-test,S08,Paroxytone,Target,-1,1
 Subject noun onset,2020,5,0,10,202,Post-test,S14,Oxytone,Distractor,1,1
@@ -1178,7 +1178,7 @@ Subject noun onset,2020,9,10,0,202,Post-test,S04,Oxytone,Target,1,1
 Subject noun onset,2020,10,0,10,202,Post-test,S13,Paroxytone,Distractor,-1,1
 Subject noun onset,2020,11,0,10,202,Post-test,S01,Paroxytone,Distractor,-1,1
 Subject noun onset,2020,12,10,0,202,Post-test,S10,Oxytone,Target,1,1
-Subject noun onset,2020,13,0,0,202,Post-test,S08,Oxytone,Neither picture,1,1
+Subject noun onset,2020,13,0,0,202,Post-test,S08,Oxytone,Neither word,1,1
 Subject noun onset,2020,14,10,0,202,Post-test,S03,Paroxytone,Target,-1,1
 Subject noun onset,2020,15,0,10,202,Post-test,S12,Oxytone,Distractor,1,1
 Subject noun onset,2020,16,0,3,202,Post-test,S06,Oxytone,Distractor,1,1
@@ -1193,7 +1193,7 @@ Subject noun onset,212,8,0,10,212,Pre-test,S15,Oxytone,Distractor,1,-1
 Subject noun onset,212,9,0,10,212,Pre-test,S11,Oxytone,Distractor,1,-1
 Subject noun onset,212,10,10,0,212,Pre-test,S09,Oxytone,Target,1,-1
 Subject noun onset,212,11,0,10,212,Pre-test,S06,Paroxytone,Distractor,-1,-1
-Subject noun onset,212,12,0,0,212,Pre-test,S12,Paroxytone,Neither picture,-1,-1
+Subject noun onset,212,12,0,0,212,Pre-test,S12,Paroxytone,Neither word,-1,-1
 Subject noun onset,212,13,10,0,212,Pre-test,S10,Paroxytone,Target,-1,-1
 Subject noun onset,212,14,0,10,212,Pre-test,S04,Paroxytone,Distractor,-1,-1
 Subject noun onset,212,15,0,10,212,Pre-test,S14,Paroxytone,Distractor,-1,-1
@@ -1201,8 +1201,8 @@ Subject noun onset,212,16,0,10,212,Pre-test,S02,Paroxytone,Distractor,-1,-1
 Subject noun onset,212,17,10,0,212,Pre-test,S01,Oxytone,Target,1,-1
 Subject noun onset,212,18,10,0,212,Pre-test,S13,Oxytone,Target,1,-1
 Subject noun onset,212,19,10,0,212,Pre-test,S08,Paroxytone,Target,-1,-1
-Subject noun onset,212,20,0,0,212,Pre-test,S03,Oxytone,Neither picture,1,-1
-Subject noun onset,2190,5,0,0,219,Post-test,S15,Oxytone,Neither picture,1,1
+Subject noun onset,212,20,0,0,212,Pre-test,S03,Oxytone,Neither word,1,-1
+Subject noun onset,2190,5,0,0,219,Post-test,S15,Oxytone,Neither word,1,1
 Subject noun onset,2190,6,10,0,219,Post-test,S14,Paroxytone,Target,-1,1
 Subject noun onset,2190,7,10,0,219,Post-test,S07,Oxytone,Target,1,1
 Subject noun onset,2190,8,0,10,219,Post-test,S09,Oxytone,Distractor,1,1
@@ -1215,7 +1215,7 @@ Subject noun onset,2190,15,10,0,219,Post-test,S04,Paroxytone,Target,-1,1
 Subject noun onset,2190,16,0,10,219,Post-test,S12,Paroxytone,Distractor,-1,1
 Subject noun onset,2190,17,10,0,219,Post-test,S16,Paroxytone,Target,-1,1
 Subject noun onset,2190,18,0,10,219,Post-test,S01,Oxytone,Distractor,1,1
-Subject noun onset,2190,19,0,0,219,Post-test,S10,Paroxytone,Neither picture,-1,1
+Subject noun onset,2190,19,0,0,219,Post-test,S10,Paroxytone,Neither word,-1,1
 Subject noun onset,2190,20,0,10,219,Post-test,S03,Oxytone,Distractor,1,1
 Subject noun onset,215,5,10,0,215,Pre-test,S07,Paroxytone,Target,-1,-1
 Subject noun onset,215,6,10,0,215,Pre-test,S04,Oxytone,Target,1,-1
@@ -1239,10 +1239,10 @@ Subject noun onset,223,7,10,0,223,Pre-test,S03,Paroxytone,Target,-1,-1
 Subject noun onset,223,8,10,0,223,Pre-test,S15,Paroxytone,Target,-1,-1
 Subject noun onset,223,9,10,0,223,Pre-test,S08,Oxytone,Target,1,-1
 Subject noun onset,223,10,0,10,223,Pre-test,S09,Paroxytone,Distractor,-1,-1
-Subject noun onset,223,11,0,0,223,Pre-test,S01,Paroxytone,Neither picture,-1,-1
+Subject noun onset,223,11,0,0,223,Pre-test,S01,Paroxytone,Neither word,-1,-1
 Subject noun onset,223,12,0,10,223,Pre-test,S10,Oxytone,Distractor,1,-1
-Subject noun onset,223,13,0,0,223,Pre-test,S13,Paroxytone,Neither picture,-1,-1
-Subject noun onset,223,14,0,0,223,Pre-test,S06,Oxytone,Neither picture,1,-1
+Subject noun onset,223,13,0,0,223,Pre-test,S13,Paroxytone,Neither word,-1,-1
+Subject noun onset,223,14,0,0,223,Pre-test,S06,Oxytone,Neither word,1,-1
 Subject noun onset,223,15,0,10,223,Pre-test,S14,Oxytone,Distractor,1,-1
 Subject noun onset,223,16,10,0,223,Pre-test,S11,Paroxytone,Target,-1,-1
 Subject noun onset,223,17,10,0,223,Pre-test,S16,Oxytone,Target,1,-1
@@ -1250,7 +1250,7 @@ Subject noun onset,223,18,0,10,223,Pre-test,S05,Paroxytone,Distractor,-1,-1
 Subject noun onset,223,19,0,10,223,Pre-test,S02,Oxytone,Distractor,1,-1
 Subject noun onset,223,20,10,0,223,Pre-test,S07,Paroxytone,Target,-1,-1
 Subject noun onset,224,5,0,10,224,Pre-test,S08,Oxytone,Distractor,1,-1
-Subject noun onset,224,6,0,0,224,Pre-test,S14,Oxytone,Neither picture,1,-1
+Subject noun onset,224,6,0,0,224,Pre-test,S14,Oxytone,Neither word,1,-1
 Subject noun onset,224,7,10,0,224,Pre-test,S09,Paroxytone,Target,-1,-1
 Subject noun onset,224,8,0,10,224,Pre-test,S07,Paroxytone,Distractor,-1,-1
 Subject noun onset,224,9,0,10,224,Pre-test,S16,Oxytone,Distractor,1,-1
@@ -1259,26 +1259,26 @@ Subject noun onset,224,11,0,10,224,Pre-test,S03,Paroxytone,Distractor,-1,-1
 Subject noun onset,224,12,10,0,224,Pre-test,S06,Oxytone,Target,1,-1
 Subject noun onset,224,13,0,10,224,Pre-test,S04,Oxytone,Distractor,1,-1
 Subject noun onset,224,14,0,10,224,Pre-test,S15,Paroxytone,Distractor,-1,-1
-Subject noun onset,224,15,0,0,224,Pre-test,S10,Oxytone,Neither picture,1,-1
+Subject noun onset,224,15,0,0,224,Pre-test,S10,Oxytone,Neither word,1,-1
 Subject noun onset,224,16,10,0,224,Pre-test,S02,Oxytone,Target,1,-1
-Subject noun onset,224,17,0,0,224,Pre-test,S12,Oxytone,Neither picture,1,-1
+Subject noun onset,224,17,0,0,224,Pre-test,S12,Oxytone,Neither word,1,-1
 Subject noun onset,224,18,10,0,224,Pre-test,S01,Paroxytone,Target,-1,-1
 Subject noun onset,224,19,10,0,224,Pre-test,S13,Paroxytone,Target,-1,-1
 Subject noun onset,224,20,0,10,224,Pre-test,S11,Paroxytone,Distractor,-1,-1
 Subject noun onset,2100,5,0,10,210,Post-test,S07,Paroxytone,Distractor,-1,1
-Subject noun onset,2100,6,0,0,210,Post-test,S15,Paroxytone,Neither picture,-1,1
+Subject noun onset,2100,6,0,0,210,Post-test,S15,Paroxytone,Neither word,-1,1
 Subject noun onset,2100,8,0,10,210,Post-test,S03,Paroxytone,Distractor,-1,1
-Subject noun onset,2100,9,0,0,210,Post-test,S05,Paroxytone,Neither picture,-1,1
+Subject noun onset,2100,9,0,0,210,Post-test,S05,Paroxytone,Neither word,-1,1
 Subject noun onset,2100,10,0,10,210,Post-test,S12,Oxytone,Distractor,1,1
-Subject noun onset,2100,11,0,0,210,Post-test,S11,Paroxytone,Neither picture,-1,1
+Subject noun onset,2100,11,0,0,210,Post-test,S11,Paroxytone,Neither word,-1,1
 Subject noun onset,2100,12,10,0,210,Post-test,S06,Oxytone,Target,1,1
 Subject noun onset,2100,13,10,0,210,Post-test,S09,Paroxytone,Target,-1,1
 Subject noun onset,2100,14,0,10,210,Post-test,S04,Oxytone,Distractor,1,1
-Subject noun onset,2100,15,0,0,210,Post-test,S02,Oxytone,Neither picture,1,1
+Subject noun onset,2100,15,0,0,210,Post-test,S02,Oxytone,Neither word,1,1
 Subject noun onset,2100,16,10,0,210,Post-test,S01,Paroxytone,Target,-1,1
 Subject noun onset,2100,17,10,0,210,Post-test,S13,Paroxytone,Target,-1,1
 Subject noun onset,2100,19,10,0,210,Post-test,S08,Oxytone,Target,1,1
-Subject noun onset,2100,20,0,0,210,Post-test,S14,Oxytone,Neither picture,1,1
+Subject noun onset,2100,20,0,0,210,Post-test,S14,Oxytone,Neither word,1,1
 Subject noun onset,225,5,0,10,225,Pre-test,S01,Oxytone,Distractor,1,-1
 Subject noun onset,225,6,0,10,225,Pre-test,S06,Paroxytone,Distractor,-1,-1
 Subject noun onset,225,7,0,10,225,Pre-test,S07,Oxytone,Distractor,1,-1
@@ -1295,20 +1295,20 @@ Subject noun onset,225,17,0,10,225,Pre-test,S09,Oxytone,Distractor,1,-1
 Subject noun onset,225,18,0,10,225,Pre-test,S05,Oxytone,Distractor,1,-1
 Subject noun onset,225,19,0,10,225,Pre-test,S14,Paroxytone,Distractor,-1,-1
 Subject noun onset,225,20,0,10,225,Pre-test,S13,Oxytone,Distractor,1,-1
-Subject noun onset,222,5,0,0,222,Pre-test,S08,Paroxytone,Neither picture,-1,-1
+Subject noun onset,222,5,0,0,222,Pre-test,S08,Paroxytone,Neither word,-1,-1
 Subject noun onset,222,6,10,0,222,Pre-test,S06,Paroxytone,Target,-1,-1
 Subject noun onset,222,7,0,10,222,Pre-test,S15,Oxytone,Distractor,1,-1
 Subject noun onset,222,8,10,0,222,Pre-test,S02,Paroxytone,Target,-1,-1
 Subject noun onset,222,9,0,10,222,Pre-test,S11,Oxytone,Distractor,1,-1
 Subject noun onset,222,10,10,0,222,Pre-test,S10,Paroxytone,Target,-1,-1
-Subject noun onset,222,11,0,0,222,Pre-test,S09,Oxytone,Neither picture,1,-1
+Subject noun onset,222,11,0,0,222,Pre-test,S09,Oxytone,Neither word,1,-1
 Subject noun onset,222,12,0,10,222,Pre-test,S03,Oxytone,Distractor,1,-1
 Subject noun onset,222,13,10,0,222,Pre-test,S14,Paroxytone,Target,-1,-1
 Subject noun onset,222,14,0,10,222,Pre-test,S12,Paroxytone,Distractor,-1,-1
 Subject noun onset,222,15,0,10,222,Pre-test,S04,Paroxytone,Distractor,-1,-1
 Subject noun onset,222,16,0,10,222,Pre-test,S01,Oxytone,Distractor,1,-1
 Subject noun onset,222,17,0,10,222,Pre-test,S05,Oxytone,Distractor,1,-1
-Subject noun onset,222,18,0,0,222,Pre-test,S16,Paroxytone,Neither picture,-1,-1
+Subject noun onset,222,18,0,0,222,Pre-test,S16,Paroxytone,Neither word,-1,-1
 Subject noun onset,222,19,0,10,222,Pre-test,S07,Oxytone,Distractor,1,-1
 Subject noun onset,222,20,10,0,222,Pre-test,S13,Oxytone,Target,1,-1
 Subject noun onset,214,5,10,0,214,Pre-test,S06,Paroxytone,Target,-1,-1
@@ -1333,7 +1333,7 @@ Subject noun onset,213,7,0,10,213,Pre-test,S03,Paroxytone,Distractor,-1,-1
 Subject noun onset,213,8,0,10,213,Pre-test,S15,Paroxytone,Distractor,-1,-1
 Subject noun onset,213,9,10,0,213,Pre-test,S09,Paroxytone,Target,-1,-1
 Subject noun onset,213,10,10,0,213,Pre-test,S13,Paroxytone,Target,-1,-1
-Subject noun onset,213,11,0,0,213,Pre-test,S06,Oxytone,Neither picture,1,-1
+Subject noun onset,213,11,0,0,213,Pre-test,S06,Oxytone,Neither word,1,-1
 Subject noun onset,213,12,0,10,213,Pre-test,S07,Paroxytone,Distractor,-1,-1
 Subject noun onset,213,13,0,10,213,Pre-test,S11,Paroxytone,Distractor,-1,-1
 Subject noun onset,213,14,10,0,213,Pre-test,S14,Oxytone,Target,1,-1
@@ -1366,7 +1366,7 @@ Subject noun onset,209,8,0,10,209,Pre-test,S09,Oxytone,Distractor,1,-1
 Subject noun onset,209,9,0,10,209,Pre-test,S05,Oxytone,Distractor,1,-1
 Subject noun onset,209,10,0,10,209,Pre-test,S03,Oxytone,Distractor,1,-1
 Subject noun onset,209,11,10,0,209,Pre-test,S16,Paroxytone,Target,-1,-1
-Subject noun onset,209,12,0,0,209,Pre-test,S07,Oxytone,Neither picture,1,-1
+Subject noun onset,209,12,0,0,209,Pre-test,S07,Oxytone,Neither word,1,-1
 Subject noun onset,209,13,10,0,209,Pre-test,S15,Oxytone,Target,1,-1
 Subject noun onset,209,14,0,10,209,Pre-test,S13,Oxytone,Distractor,1,-1
 Subject noun onset,209,15,0,10,209,Pre-test,S11,Oxytone,Distractor,1,-1
@@ -1377,8 +1377,8 @@ Subject noun onset,209,19,0,10,209,Pre-test,S14,Paroxytone,Distractor,-1,-1
 Subject noun onset,209,20,10,0,209,Pre-test,S08,Paroxytone,Target,-1,-1
 Subject noun onset,207,5,10,0,207,Pre-test,S10,Oxytone,Target,1,-1
 Subject noun onset,207,6,10,0,207,Pre-test,S11,Paroxytone,Target,-1,-1
-Subject noun onset,207,7,0,0,207,Pre-test,S03,Paroxytone,Neither picture,-1,-1
-Subject noun onset,207,8,0,0,207,Pre-test,S12,Oxytone,Neither picture,1,-1
+Subject noun onset,207,7,0,0,207,Pre-test,S03,Paroxytone,Neither word,-1,-1
+Subject noun onset,207,8,0,0,207,Pre-test,S12,Oxytone,Neither word,1,-1
 Subject noun onset,207,9,0,10,207,Pre-test,S04,Oxytone,Distractor,1,-1
 Subject noun onset,207,10,0,10,207,Pre-test,S09,Paroxytone,Distractor,-1,-1
 Subject noun onset,207,11,10,0,207,Pre-test,S16,Oxytone,Target,1,-1
@@ -1406,7 +1406,7 @@ Subject noun onset,2170,16,1,0,217,Post-test,S01,Oxytone,Target,1,1
 Subject noun onset,2170,17,0,10,217,Post-test,S14,Paroxytone,Distractor,-1,1
 Subject noun onset,2170,18,0,10,217,Post-test,S07,Oxytone,Distractor,1,1
 Subject noun onset,2170,19,0,10,217,Post-test,S15,Oxytone,Distractor,1,1
-Subject noun onset,2170,20,0,0,217,Post-test,S08,Paroxytone,Neither picture,-1,1
+Subject noun onset,2170,20,0,0,217,Post-test,S08,Paroxytone,Neither word,-1,1
 Subject noun onset,206,5,0,10,206,Pre-test,S11,Oxytone,Distractor,1,-1
 Subject noun onset,206,6,0,10,206,Pre-test,S14,Paroxytone,Distractor,-1,-1
 Subject noun onset,206,7,10,0,206,Pre-test,S08,Paroxytone,Target,-1,-1
@@ -1427,17 +1427,17 @@ Subject noun onset,201,5,0,10,201,Pre-test,S15,Paroxytone,Distractor,-1,-1
 Subject noun onset,201,6,0,10,201,Pre-test,S08,Oxytone,Distractor,1,-1
 Subject noun onset,201,7,10,0,201,Pre-test,S02,Oxytone,Target,1,-1
 Subject noun onset,201,8,0,2,201,Pre-test,S14,Oxytone,Distractor,1,-1
-Subject noun onset,201,9,0,0,201,Pre-test,S09,Paroxytone,Neither picture,-1,-1
-Subject noun onset,201,10,0,0,201,Pre-test,S13,Paroxytone,Neither picture,-1,-1
+Subject noun onset,201,9,0,0,201,Pre-test,S09,Paroxytone,Neither word,-1,-1
+Subject noun onset,201,10,0,0,201,Pre-test,S13,Paroxytone,Neither word,-1,-1
 Subject noun onset,201,11,10,0,201,Pre-test,S05,Paroxytone,Target,-1,-1
 Subject noun onset,201,12,10,0,201,Pre-test,S06,Oxytone,Target,1,-1
-Subject noun onset,201,13,0,0,201,Pre-test,S16,Oxytone,Neither picture,1,-1
+Subject noun onset,201,13,0,0,201,Pre-test,S16,Oxytone,Neither word,1,-1
 Subject noun onset,201,14,0,10,201,Pre-test,S01,Paroxytone,Distractor,-1,-1
-Subject noun onset,201,15,0,0,201,Pre-test,S12,Oxytone,Neither picture,1,-1
+Subject noun onset,201,15,0,0,201,Pre-test,S12,Oxytone,Neither word,1,-1
 Subject noun onset,201,16,10,0,201,Pre-test,S10,Oxytone,Target,1,-1
-Subject noun onset,201,17,0,0,201,Pre-test,S11,Paroxytone,Neither picture,-1,-1
-Subject noun onset,201,18,0,0,201,Pre-test,S03,Paroxytone,Neither picture,-1,-1
-Subject noun onset,201,19,0,0,201,Pre-test,S04,Oxytone,Neither picture,1,-1
+Subject noun onset,201,17,0,0,201,Pre-test,S11,Paroxytone,Neither word,-1,-1
+Subject noun onset,201,18,0,0,201,Pre-test,S03,Paroxytone,Neither word,-1,-1
+Subject noun onset,201,19,0,0,201,Pre-test,S04,Oxytone,Neither word,1,-1
 Subject noun onset,201,20,0,10,201,Pre-test,S07,Paroxytone,Distractor,-1,-1
 Subject noun onset,208,5,10,0,208,Pre-test,S16,Paroxytone,Target,-1,-1
 Subject noun onset,208,6,10,0,208,Pre-test,S07,Oxytone,Target,1,-1
@@ -1447,7 +1447,7 @@ Subject noun onset,208,9,10,0,208,Pre-test,S10,Paroxytone,Target,-1,-1
 Subject noun onset,208,10,0,10,208,Pre-test,S08,Paroxytone,Distractor,-1,-1
 Subject noun onset,208,11,0,10,208,Pre-test,S09,Oxytone,Distractor,1,-1
 Subject noun onset,208,12,10,0,208,Pre-test,S11,Oxytone,Target,1,-1
-Subject noun onset,208,13,0,0,208,Pre-test,S14,Paroxytone,Neither picture,-1,-1
+Subject noun onset,208,13,0,0,208,Pre-test,S14,Paroxytone,Neither word,-1,-1
 Subject noun onset,208,14,10,0,208,Pre-test,S01,Oxytone,Target,1,-1
 Subject noun onset,208,15,10,0,208,Pre-test,S06,Paroxytone,Target,-1,-1
 Subject noun onset,208,16,0,10,208,Pre-test,S12,Paroxytone,Distractor,-1,-1
@@ -1481,25 +1481,25 @@ Subject noun onset,2210,11,10,0,221,Post-test,S02,Paroxytone,Target,-1,1
 Subject noun onset,2210,12,0,10,221,Post-test,S16,Paroxytone,Distractor,-1,1
 Subject noun onset,2210,13,0,10,221,Post-test,S14,Paroxytone,Distractor,-1,1
 Subject noun onset,2210,14,0,10,221,Post-test,S10,Paroxytone,Distractor,-1,1
-Subject noun onset,2210,15,0,0,221,Post-test,S05,Oxytone,Neither picture,1,1
+Subject noun onset,2210,15,0,0,221,Post-test,S05,Oxytone,Neither word,1,1
 Subject noun onset,2210,16,0,10,221,Post-test,S01,Oxytone,Distractor,1,1
-Subject noun onset,2210,17,0,0,221,Post-test,S08,Paroxytone,Neither picture,-1,1
+Subject noun onset,2210,17,0,0,221,Post-test,S08,Paroxytone,Neither word,-1,1
 Subject noun onset,2210,18,0,10,221,Post-test,S13,Oxytone,Distractor,1,1
 Subject noun onset,2210,19,0,10,221,Post-test,S03,Oxytone,Distractor,1,1
-Subject noun onset,2210,20,0,0,221,Post-test,S04,Paroxytone,Neither picture,-1,1
-Suffix onset,221,12,0,0,221,Pre-test,S12,Oxytone,Neither picture,1,-1
-Suffix onset,221,17,0,0,221,Pre-test,S08,Oxytone,Neither picture,1,-1
-Suffix onset,2110,5,0,0,211,Post-test,S06,Paroxytone,Neither picture,-1,1
-Suffix onset,2110,18,0,0,211,Post-test,S09,Oxytone,Neither picture,1,1
-Suffix onset,203,5,0,0,203,Pre-test,S07,Paroxytone,Neither picture,-1,-1
-Suffix onset,2190,11,0,0,219,Post-test,S05,Oxytone,Neither picture,1,1
-Suffix onset,2100,7,0,0,210,Post-test,S16,Oxytone,Neither picture,1,1
-Suffix onset,2100,18,0,0,210,Post-test,S10,Oxytone,Neither picture,1,1
-Subject noun onset,221,12,0,0,221,Pre-test,S12,Oxytone,Neither picture,1,-1
-Subject noun onset,221,17,0,0,221,Pre-test,S08,Oxytone,Neither picture,1,-1
-Subject noun onset,2110,5,0,0,211,Post-test,S06,Paroxytone,Neither picture,-1,1
-Subject noun onset,2110,18,0,0,211,Post-test,S09,Oxytone,Neither picture,1,1
-Subject noun onset,203,5,0,0,203,Pre-test,S07,Paroxytone,Neither picture,-1,-1
-Subject noun onset,2190,11,0,0,219,Post-test,S05,Oxytone,Neither picture,1,1
-Subject noun onset,2100,7,0,0,210,Post-test,S16,Oxytone,Neither picture,1,1
-Subject noun onset,2100,18,0,0,210,Post-test,S10,Oxytone,Neither picture,1,1
+Subject noun onset,2210,20,0,0,221,Post-test,S04,Paroxytone,Neither word,-1,1
+Suffix onset,221,12,0,0,221,Pre-test,S12,Oxytone,Neither word,1,-1
+Suffix onset,221,17,0,0,221,Pre-test,S08,Oxytone,Neither word,1,-1
+Suffix onset,2110,5,0,0,211,Post-test,S06,Paroxytone,Neither word,-1,1
+Suffix onset,2110,18,0,0,211,Post-test,S09,Oxytone,Neither word,1,1
+Suffix onset,203,5,0,0,203,Pre-test,S07,Paroxytone,Neither word,-1,-1
+Suffix onset,2190,11,0,0,219,Post-test,S05,Oxytone,Neither word,1,1
+Suffix onset,2100,7,0,0,210,Post-test,S16,Oxytone,Neither word,1,1
+Suffix onset,2100,18,0,0,210,Post-test,S10,Oxytone,Neither word,1,1
+Subject noun onset,221,12,0,0,221,Pre-test,S12,Oxytone,Neither word,1,-1
+Subject noun onset,221,17,0,0,221,Pre-test,S08,Oxytone,Neither word,1,-1
+Subject noun onset,2110,5,0,0,211,Post-test,S06,Paroxytone,Neither word,-1,1
+Subject noun onset,2110,18,0,0,211,Post-test,S09,Oxytone,Neither word,1,1
+Subject noun onset,203,5,0,0,203,Pre-test,S07,Paroxytone,Neither word,-1,-1
+Subject noun onset,2190,11,0,0,219,Post-test,S05,Oxytone,Neither word,1,1
+Subject noun onset,2100,7,0,0,210,Post-test,S16,Oxytone,Neither word,1,1
+Subject noun onset,2100,18,0,0,210,Post-test,S10,Oxytone,Neither word,1,1

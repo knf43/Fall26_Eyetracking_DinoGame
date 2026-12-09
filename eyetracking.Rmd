@@ -188,7 +188,7 @@ interest_area_table <- function(selected_moment) {
   interest_area_descriptives %>%
     filter(moment == selected_moment) %>%
     transmute(Test = test, `Verb stress` = stress, Trials = trials, Target = target,
-              Distractor = distractor, `Neither picture` = neither,
+              Distractor = distractor, `Neither word` = neither,
               `Proportion target` = number(proportion_target)) %>%
     kable(align = "llrrrrr")
 }
@@ -227,9 +227,9 @@ Effects with *p* < .05, with the direction and size of each effect from the mode
 
 ## Data
 
-We recorded eye movements in `r nrow(sessions)` sessions (`r sum(sessions$test == "pre")` pre-tests, `r sum(sessions$test == "post")` post-tests) from `r n_distinct(sessions$participant)` participants, with `r nrow(experimental_trials) / nrow(sessions)` experimental trials per session. Participants saw a present-tense picture and a past-tense picture while hearing a sentence with a paroxytone verb (*FIRma*) or an oxytone verb (*firMÓ*). We analyzed target fixations around the onset of the verb suffix and, in a separate analysis, around the onset of the subject noun.
+We recorded eye movements in `r nrow(sessions)` sessions (`r sum(sessions$test == "pre")` pre-tests, `r sum(sessions$test == "post")` post-tests) from `r n_distinct(sessions$participant)` participants, with `r nrow(experimental_trials) / nrow(sessions)` experimental trials per session. Participants saw the words *presente* and *pasado* on the left and right sides of the screen (counterbalanced) while hearing a sentence with a paroxytone verb (*FIRma*) or an oxytone verb (*firMÓ*). We analyzed target fixations around the onset of the verb suffix and, in a separate analysis, around the onset of the subject noun.
 
-The data were processed in EyeLink Data Viewer (SR Research). Around suffix onset, `r location_percent("target")`% of the samples were on the target, `r location_percent("distractor")`% on the distractor, `r location_percent("elsewhere_on_screen")`% on the screen but on neither picture, `r location_percent("off_screen")`% off the screen, and `r location_percent("blink")`% were blinks. Off-screen samples and blinks were excluded.
+The data were processed in EyeLink Data Viewer (SR Research). Around suffix onset, `r location_percent("target")`% of the samples were on the target, `r location_percent("distractor")`% on the distractor, `r location_percent("elsewhere_on_screen")`% on the screen but on neither word, `r location_percent("off_screen")`% off the screen, and `r location_percent("blink")`% were blinks. Off-screen samples and blinks were excluded.
 
 ## Statistical analysis
 
@@ -307,7 +307,7 @@ figure_differences_noun
 
 ## Fixations in the 10 ms window from 200 to 210 ms after each onset
 
-We also analyzed the fixation in the 10 ms window from 200 to 210 ms after each onset (Interest Area reports) using logistic mixed-effects models with fixed effects of stress and test and by-participant and by-item random intercepts. Trials with no fixation on either picture in that window were excluded from the models and are listed separately.`r if (any(map_lgl(interest_area_results, "singular"))) " The model fits were singular, because the variance of a random intercept was estimated at zero."`
+We also analyzed the fixation in the 10 ms window from 200 to 210 ms after each onset (Interest Area reports) using logistic mixed-effects models with fixed effects of stress and test and by-participant and by-item random intercepts. Trials with no fixation on either word in that window were excluded from the models and are listed separately.`r if (any(map_lgl(interest_area_results, "singular"))) " The model fits were singular, because the variance of a random intercept was estimated at zero."`
 
 ### Suffix onset
 
